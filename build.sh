@@ -15,4 +15,5 @@ node ./tools/lint6502
 # Run
 
 fceux cart.nes
+# fceux cart.nes --loadlua ~/Repositories/srht/donsol/tools/debug-zeropage.lua
 # nestopia cart.nes
