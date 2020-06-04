@@ -1,19 +1,25 @@
 #!/bin/bash
 
-# Remove old
+# Remove old cart
+if test -f "cart.nes"; then
+  echo "Removing old cart."
+  rm cart.nes
+fi
 
-rm cart.nes
+# If asm6 is not built, build it.
+if test -f "assembler/asm6"; then
+  echo "Assembler is ready."
+else 
+  echo "Compiling assembler."
+  tcc assembler/asm6.c -o assembler/asm6
+fi
 
-# Lint
+# Lint source
+# node tools/lint6502.js
 
-node ./tools/lint6502
-
-# Build
-
-./tools/asm6 src/cart.asm cart.nes
+# Build new cart
+echo "Assembling new cart."
+assembler/asm6 src/cart.asm cart.nes
 
 # Run
-
-fceux cart.nes
-# fceux cart.nes --loadlua ~/Repositories/srht/donsol/tools/debug-zeropage.lua
-# nestopia cart.nes
+# fceux cart.nes --loadlua debug.lua
