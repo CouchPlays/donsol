@@ -7,19 +7,30 @@ if test -f "cart.nes"; then
 fi
 
 # If asm6 is not built, build it.
-if test -f "assembler/asm6"; then
+if test -f "tools/asm6"; then
   echo "Assembler is ready."
 else 
   echo "Compiling assembler."
-  tcc assembler/asm6.c -o assembler/asm6
+  tcc tools/asm6.c -o tools/asm6
 fi
 
-# Lint source
-# node tools/lint6502.js
+# If lin6 is not built, build it.
+if test -f "tools/lin6"; then
+  echo "Linter is ready."
+else 
+  echo "Compiling linter."
+  tcc tools/lin6.c -o tools/lin6
+fi
+
+# Lint project
+for filename in src/*.asm; do
+    [ -e "$filename" ] || continue
+   	tools/lin6 -i "$filename"
+done
 
 # Build new cart
 echo "Assembling new cart."
-assembler/asm6 src/cart.asm cart.nes
+tools/asm6 src/cart.asm cart.nes
 
 # Run
 fceux cart.nes --loadlua debug.lua
