@@ -30,7 +30,7 @@
 #include <string.h>
 
 #define VERSION "1.1"
-#define BUFLEN 256
+#define BUFLEN 512
 
 char *OPCODES[] = {"ADC", "AND", "ASL", "BCC", "BCS", "BEQ", "BIT", "BMI",
                    "BNE", "BPL", "BRK", "BVC", "BVS", "CLC", "CLD", "CLI",
@@ -202,7 +202,7 @@ bool is_upper(char *str) {
 bool is_label(char *line) {
   int i, len = strlen(line);
   for (i = 0; i < len; i++) {
-    if (line[i] == ' ') {
+    if (line[i] == ' ' || line[i] == ';') {
       return false;
     }
     if (line[i] == ':') {
@@ -326,7 +326,6 @@ void lint(char *filepath, char *output, bool do_debug) {
       strcat(output, key);
       strcat(output, " ");
       if (has_comment(line)) {
-        fillstr(value, 22, ' ');
         strcat(output, value);
         strcat(output, " ");
         strcat(output, comment);
@@ -384,6 +383,7 @@ void lint(char *filepath, char *output, bool do_debug) {
       constants++;
     } else {
       printf("Lin6: Unknown line-type, at %s:%d.\n", filepath, id);
+      strcat(output, line);
     }
     strcat(output, "\n");
     count++;
@@ -437,7 +437,7 @@ int main(int argc, char *argv[]) {
     }
     /* do files */
     else {
-      char linted[32768];
+      char linted[51200];
       if (!file_exists(argv[i])) {
         printf("Lin6: File %s not found\n", argv[i]);
         exit(0);
