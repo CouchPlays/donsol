@@ -23,6 +23,7 @@ __NMI:                         ;
 
 ;; includes
 
+	INCLUDE "src/sound.asm"
 	INCLUDE "src/helpers.asm"
 	INCLUDE "src/splash.asm"
 	INCLUDE "src/game.asm"

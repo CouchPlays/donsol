@@ -17,8 +17,16 @@ SPRADDR             .equ $2003
 PPUSCROLL           .equ $2005 
 PPUADDR             .equ $2006 
 PPUDATA             .equ $2007 
+APUCH1VOL           .equ $4000 ; APU
+APUCH1SWP           .equ $4001 
+APUCH1FRQ           .equ $4002 
+APUCH1LEN           .equ $4003 
+APUCH2VOL           .equ $4004 
+APUCH2SWP           .equ $4005 
+APUCH2FRQ           .equ $4006 
+APUCH2LEN           .equ $4007 
 SPRDMA              .equ $4014 
-SNDCHN              .equ $4015 
+APUCTRL             .equ $4015 
 JOY1                .equ $4016 
 JOY2                .equ $4017 
 BUTTON_RIGHT        .equ #$01 

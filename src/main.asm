@@ -1,8 +1,5 @@
 
-;; main
-
-
-;; timers
+;; Main
 
 handleTimer:                   ; when auto@room is 1, do post flip actions
 	LDA auto@room
@@ -67,6 +64,7 @@ onRight@splash:                ;
 @done:                         ;
 	LDA #$01                     ; request draw for cursor
 	STA reqdraw_cursor
+	JSR MoveAlt@sound
 	JMP __MAIN
 
 onLeft@splash:                 ;
@@ -80,6 +78,7 @@ onLeft@splash:                 ;
 @done:                         ;
 	LDA #$01                     ; request draw for cursor
 	STA reqdraw_cursor
+	JSR MoveAlt@sound
 	JMP __MAIN
 
 onB@splash:                    ;
@@ -106,6 +105,7 @@ onRight@game:                  ;
 	LDA #$01                     ; request draw for cursor
 	STA reqdraw_cursor
 	STA reqdraw_name
+	JSR Move@sound
 	JMP __MAIN
 
 onLeft@game:                   ;
@@ -120,6 +120,7 @@ onLeft@game:                   ;
 	LDA #$01                     ; request draw for cursor
 	STA reqdraw_cursor
 	STA reqdraw_name
+	JSR Move@sound
 	JMP __MAIN
 
 onSelect@game:                 ;

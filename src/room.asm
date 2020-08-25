@@ -27,6 +27,7 @@ enter@room:                    ;
 	; new draws
 	LDA #%11111111
 	STA redraws@game
+	JSR Enter@sound
 	RTS 
 
 ;; flip card from the table, used in controls when press
@@ -60,6 +61,7 @@ flipCard@room:                 ; (x:card_pos) ->
 	; start timer
 	LDA #$20                     ; timer length before running flipPost@room
 	STA timer@room
+	JSR Select@sound
 @skip:
 	RTS 
 
