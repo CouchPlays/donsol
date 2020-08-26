@@ -61,7 +61,6 @@ flipCard@room:                 ; (x:card_pos) ->
 	; start timer
 	LDA #$20                     ; timer length before running flipPost@room
 	STA timer@room
-	JSR Select@sound
 @skip:
 	RTS 
 

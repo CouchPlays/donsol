@@ -7,7 +7,6 @@ show@game:                     ;
 	STA reqdraw_cursor
 	STA view@game                ; set view
 	JSR restart@game             ; restart
-	JSR Enter@sound
 	RTS 
 
 restart@game:                  ;

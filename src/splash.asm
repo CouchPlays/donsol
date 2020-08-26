@@ -9,6 +9,36 @@ show@splash:                   ;
 	STA reqdraw_cursor
 	RTS 
 
+;; controls
+
+NextDifficulty@splash:
+	INC cursor@splash
+	LDA cursor@splash
+	CMP #$03
+	BNE @done
+	; wrap around
+	LDA #$00
+	STA cursor@splash
+@done:                         ;
+	LDA #$01                     ; request draw for cursor
+	STA reqdraw_cursor
+	JSR MoveAlt@sound
+	RTS 
+
+PrevDifficulty@splash:
+	DEC cursor@splash
+	LDA cursor@splash
+	CMP #$FF
+	BNE @done
+	; wrap around
+	LDA #$02
+	STA cursor@splash
+@done:
+	LDA #$01                     ; request draw for cursor
+	STA reqdraw_cursor
+	JSR MoveAlt@sound
+	RTS 
+
 redrawCursor@splash:           ;
 	; remove flag
 	LDA #$00

@@ -95,6 +95,7 @@ tryRun@player:                 ;
 	BEQ @onEscape
 	LDA #$04                     ; dialog: cannot_run when unable, display dialog
 	JSR show@dialog
+	JSR EscapeError@sound
 	RTS 
 @onEscape:                     ;
 	JSR returnCards@room         ; draw cards for next room
@@ -103,6 +104,7 @@ tryRun@player:                 ;
 	STA has_run@player
 	LDA #$0C                     ; dialog:run
 	JSR show@dialog
+	JSR Escape@sound
 	RTS 
 @onVictory:                    ;
 	LDA #$00                     ; dialog:clear

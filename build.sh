@@ -33,4 +33,5 @@ echo "Assembling new cart."
 tools/asm6 src/cart.asm cart.nes
 
 # Run
-fceux cart.nes --loadlua debug.lua
+# fceux cart.nes --loadlua zeropage.lua
+fceux cart.nes 

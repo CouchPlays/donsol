@@ -100,6 +100,7 @@ pickPotion@deck:               ;
 	; when sick
 	LDA #$01                     ; dialog:sickness
 	JSR show@dialog
+	JSR PotionError@sound
 	RTS 
 @tryWaste:                     ;
 	LDA hp@player
@@ -108,6 +109,7 @@ pickPotion@deck:               ;
 	; when already full health
 	LDA #$07                     ; dialog:potion
 	JSR show@dialog
+	JSR PotionError@sound
 	RTS 
 @heal:                         ;
 	LDA hp@player
@@ -118,6 +120,7 @@ pickPotion@deck:               ;
 	JSR clampHealth@player
 	LDA #$06                     ; dialog:potion
 	JSR show@dialog
+	JSR Potion@sound
 	RTS 
 
 ;; turn(shield)
@@ -129,6 +132,7 @@ pickShield@deck:               ;
 	STA dp@player
 	LDA #$05                     ; dialog: shield
 	JSR show@dialog
+	JSR Shield@sound
 	RTS 
 
 ;; turn(attack)
@@ -144,6 +148,7 @@ pickEnemy@deck:                ;
 	LDA card_last_value
 	STA damages@player
 	JSR runDamages
+	JSR EnemyBad@sound
 	RTS 
 @blocking:                     ;
 	; check if shield breaking
@@ -160,6 +165,7 @@ pickEnemy@deck:                ;
 	LDA card_last_value
 	STA damages@player
 	JSR runDamages
+	JSR ShieldError@sound
 	RTS 
 @shielded:                     ;
 	; check for overflow
@@ -177,6 +183,7 @@ pickEnemy@deck:                ;
 	; damage shield
 	LDA card_last_value
 	STA dp@player
+	JSR EnemyMedium@sound
 	RTS 
 @blocked:                      ;
 	; damage shield
@@ -184,6 +191,7 @@ pickEnemy@deck:                ;
 	STA dp@player
 	LDA #$0A                     ; dialog:blocked
 	JSR show@dialog
+	JSR EnemyGood@sound
 	RTS 
 
 ;; damages
@@ -198,6 +206,7 @@ runDamages:                    ;
 	STA sp@player
 	LDA #$03                     ; dialog:death
 	JSR show@dialog
+	JSR Death@sound
 	RTS                          ; stop attack phase
 @survive:                      ;
 	LDA hp@player

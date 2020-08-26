@@ -25,6 +25,14 @@ APUCH2VOL           .equ $4004
 APUCH2SWP           .equ $4005 
 APUCH2FRQ           .equ $4006 
 APUCH2LEN           .equ $4007 
+APUCH3CNT           .equ $4008 
+APUCH3SWP           .equ $4009 
+APUCH3FRQ           .equ $400a 
+APUCH3LEN           .equ $400b 
+APUCH4VOL           .equ $400c 
+APUCH4SWP           .equ $400d 
+APUCH4FRQ           .equ $400e 
+APUCH4LEN           .equ $400f 
 SPRDMA              .equ $4014 
 APUCTRL             .equ $4015 
 JOY1                .equ $4016 
@@ -55,7 +63,9 @@ CARDBUF1            .equ $0300
 CARDBUF2            .equ $0340 
 CARDBUF3            .equ $0380 
 CARDBUF4            .equ $03c0 
-	; variables
+
+;; variables
+
 	.enum $0000
 hp@player               .dsb 1 ; health points
 sp@player               .dsb 1 ; shield points
@@ -91,6 +101,7 @@ lb@temp                 .dsb 1 ; utils
 hb@temp                 .dsb 1 
 id@temp                 .dsb 1 
 damages@player          .dsb 1 ; TODO: check if necessary?
+enabled@sound           .dsb 1 
 
 ;; TODO | cleanup
 

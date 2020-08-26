@@ -51,5 +51,5 @@ loadPalette:                   ; [skip]
 
 ;; Run tests
 
-	JSR Init@sound
+	JSR Enable@sound
 	; JSR run@tests

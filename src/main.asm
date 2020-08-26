@@ -35,6 +35,8 @@ checkJoy:                      ;
 	BEQ onRight@splash
 	CMP BUTTON_LEFT
 	BEQ onLeft@splash
+	CMP BUTTON_START
+	BEQ onStart@splash
 	CMP BUTTON_B
 	BEQ onB@splash
 	CMP BUTTON_A
@@ -47,6 +49,8 @@ checkJoy:                      ;
 	BEQ onLeft@game
 	CMP BUTTON_SELECT
 	BEQ onSelect@game
+	CMP BUTTON_START
+	BEQ onStart@game
 	CMP BUTTON_B
 	BEQ onB@game
 	CMP BUTTON_A
@@ -54,34 +58,18 @@ checkJoy:                      ;
 	JMP __MAIN
 
 onRight@splash:                ;
-	INC cursor@splash
-	LDA cursor@splash
-	CMP #$03
-	BNE @done
-	; wrap around
-	LDA #$00
-	STA cursor@splash
-@done:                         ;
-	LDA #$01                     ; request draw for cursor
-	STA reqdraw_cursor
-	JSR MoveAlt@sound
+	JSR NextDifficulty@splash
 	JMP __MAIN
 
-onLeft@splash:                 ;
-	DEC cursor@splash
-	LDA cursor@splash
-	CMP #$FF
-	BNE @done
-	; wrap around
-	LDA #$02
-	STA cursor@splash
-@done:                         ;
-	LDA #$01                     ; request draw for cursor
-	STA reqdraw_cursor
-	JSR MoveAlt@sound
+onLeft@splash:
+	JSR PrevDifficulty@splash
 	JMP __MAIN
 
-onB@splash:                    ;
+onStart@splash:                ;
+	JSR Toggle@sound
+	JMP __MAIN
+
+onB@splash:
 	LDA cursor@splash
 	STA difficulty@player        ; store difficulty
 	JSR show@game
@@ -125,6 +113,10 @@ onLeft@game:                   ;
 
 onSelect@game:                 ;
 	JSR show@splash
+	JMP __MAIN
+
+onStart@game:                  ;
+	JSR Toggle@sound
 	JMP __MAIN
 
 onB@game:                      ;
