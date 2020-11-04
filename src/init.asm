@@ -33,6 +33,46 @@
 
 ;; Init
 
+Clear_vram_loop:
+	STA PPUDATA
+	STA PPUDATA
+	STA PPUDATA
+	STA PPUDATA
+	STA PPUDATA
+	STA PPUDATA
+	STA PPUDATA
+	STA PPUDATA
+	DEY 
+	BNE Clear_vram_loop
+	DEX 
+	BNE Clear_vram_loop
+	;load sprite base
+
+	LDA #$00
+	STA PPUADDR
+	LDA #$00
+	STA PPUADDR
+
+Load_sprites:
+	LDA #Sprites&255
+	STA ptr_src
+	LDA #Sprites/256
+	STA ptr_src+1
+	LDY #0                       ; starting index into the first page
+	STY PPUMASK                  ; turn off rendering just in case
+	STY PPUADDR                  ; load the destination address into the PPU
+	STY PPUADDR
+	LDX #32                      ; number of 256-byte pages to copy
+
+Loop:
+	LDA (ptr_src),y              ; copy one byte
+	STA PPUDATA
+	INY 
+	BNE Loop                     ; repeat until we finish the page
+	INC ptr_src+1                ; go to the next page
+	DEX 
+	BNE Loop                     ; repeat until we've copied enough pages
+
 loadPalette:                   ; [skip]
 	BIT PPUSTATUS
 	LDA #$3F

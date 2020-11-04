@@ -1,12 +1,15 @@
 
 ;; iNES header
 
-	.db "NES", $1a ; identification of the iNES header
-	.db 1 ; number of 16KB PRG-ROM pages
-	.db $01 ; number of 8KB CHR-ROM pages
-	.db $00 ; NROM
-	.dsb $09,$00 ; clear the remaining bytes
-	.fillvalue $FF ; Sets all unused space in rom to value $FF
+	.db "NES",$1A
+	.db $02 ;Size of PRG ROM in 16 KB units
+	.db $00 ;Size of CHR ROM in 8 KB units (Value 0 means the board uses CHR RAM)
+	.db $21 ;Flags 6 (BNROM)
+	.db $20 ;Flags 7 (BNROM)
+	.db $00 ;Size of PRG RAM in 8 KB units (Value 0 infers 8 KB for compatibility)
+	.db $00 ;Flags 9
+	.db $00 ;Flags 10 (unofficial)
+	.db 0,0,0,0,0
 
 ;; constants
 
@@ -116,4 +119,5 @@ reqdraw_splash          .dsb 1
 reqdraw_cursor          .dsb 1 
 reqdraw_dialog          .dsb 1 
 reqdraw_name            .dsb 1 
+ptr_src                 .dsb 1 
 	.ende 

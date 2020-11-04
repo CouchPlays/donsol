@@ -2,6 +2,13 @@
 ;; Cart
 
 	INCLUDE "src/head.asm"
+
+;; include sprites
+
+	.org $8000
+
+Sprites:
+	.incbin "src/sprite.chr"
 	.org $C000
 
 ;; init
@@ -39,7 +46,3 @@ __NMI:                         ;
 	.dw __NMI
 	.dw __INIT
 	.dw 0
-
-;; include sprites
-
-	.incbin "src/sprite.chr"
