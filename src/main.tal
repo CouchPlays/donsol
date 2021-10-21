@@ -25,8 +25,12 @@
 
 %RTN { JMP2r }
 %TOS  { #00 SWP }
+%MOD  { DIVk MUL SUB }
 %BRK? { #01 JCN BRK }
-%SWP? { #01 JCN SWP }
+%SWP? { #01 JCN SWP } %SWP2? { #01 JCN SWP2 }
+
+%WIDTH { #00e0 }
+%HEIGHT { #00a0 }
 
 ( devices )
 
@@ -41,8 +45,13 @@
 
 |0000
 
+@player
+	&hp $1 &sp $1 &sp-max $1 &xp $1 
+	&run $1 &sick $1
 @cursor
 	&x $2 &y $2 &last $1
+@frame
+	&x $2 &y $2 &x2 $2 &y2 $2
 
 ( program )
 
@@ -57,6 +66,18 @@
 	;on-button   .Controller/vector DEO2
 	;on-mouse    .Mouse/vector DEO2
 	;on-frame    .Screen/vector DEO2
+
+	( place )
+	.Screen/width DEI2 2// 
+	DUP2 WIDTH 2// -- .frame/x STZ2
+		WIDTH 2// ++ .frame/x2 STZ2
+	.Screen/height DEI2 2// 
+	DUP2 HEIGHT 2// -- .frame/y STZ2
+		HEIGHT 2// ++ .frame/y2 STZ2
+
+	#09 .player/hp STZ
+	#0a .player/sp STZ
+	#0b .player/xp STZ
 
 	;redraw JSR2
 
@@ -79,8 +100,6 @@ BRK
 		POP BRK &no-right
 	POP
 
-	;redraw JSR2 
-
 BRK
 
 @on-mouse ( -> )
@@ -94,14 +113,32 @@ BRK
 @redraw ( -- )
 
 	;draw-ui JSR2
+	( .frame #01 ;line-rect JSR2 )
 
 RTN
 
 @draw-ui ( -- )
 
-	#0020 #0020 #02 #0a ;draw-ui-progress JSR2
-	#0040 #0030 #12 #05 ;draw-ui-progress JSR2
-	#0048 #0050 #20 #0f ;draw-ui-progress JSR2
+	( HP )
+	.frame/x LDZ2 
+	.frame/y LDZ2 
+		OVR2 OVR2 #0010 ++ ;hp-txt #03 ;draw-label JSR2
+		OVR2 #0020 ++ OVR2 #0010 ++ .player/hp LDZ #02 ;draw-value JSR2
+		#02 #0a ;draw-ui-progress JSR2
+
+	( SP )
+	.frame/x LDZ2 #0038 ++ 
+	.frame/y LDZ2 
+		OVR2 OVR2 #0010 ++ ;sp-txt #03 ;draw-label JSR2
+		OVR2 #0020 ++ OVR2 #0010 ++ .player/sp LDZ #01 ;draw-value JSR2
+		#12 #05 ;draw-ui-progress JSR2
+
+	( XP )	
+	.frame/x LDZ2 #0070 ++ 
+	.frame/y LDZ2 
+		OVR2 OVR2 #0010 ++ ;xp-txt #03 ;draw-label JSR2
+		OVR2 #0020 ++ OVR2 #0010 ++ .player/xp LDZ #03 ;draw-value JSR2
+		#20 #0f ;draw-ui-progress JSR2
 
 RTN
 
@@ -148,6 +185,86 @@ RTN
 
 RTN
 
+@draw-label ( x* y* text* color -- )
+
+	STH
+	SWP2 .Screen/y DEO2
+	SWP2 .Screen/x DEO2
+	( auto x ) #01 .Screen/auto DEO
+	&loop
+		LDAk ;get-char JSR2 .Screen/addr DEO2
+		STHkr .Screen/sprite DEO
+		INC2 LDAk ,&loop JCN
+	POP2
+	POPr
+	( auto none ) #00 .Screen/auto DEO
+
+RTN
+
+@draw-value ( x* y* value color -- )
+
+	STH STH
+	.Screen/y DEO2
+	.Screen/x DEO2
+
+	STHkr #0a DIV TOS 8** ;numbers-icns ++ .Screen/addr DEO2
+	OVRr STHr .Screen/sprite DEO
+	.Screen/x DEI2 #0008 ++ .Screen/x DEO2
+	STHr #0a MOD TOS 8** ;numbers-icns ++ .Screen/addr DEO2
+	STHr .Screen/sprite DEO
+
+RTN
+
+@get-char ( char -- addr* )
+
+	DUP #40 > OVR #5b < #0101 !! ,&no-uc JCN
+		#41 - TOS 8** ;letters-uc-icns ++ RTN
+		&no-uc
+	POP ;star-icn
+
+RTN
+
+@line-rect ( rect color -- )
+
+	STH STH
+
+	( not empty )
+	STHkr LDZ2 STHkr #04 + LDZ2 !! ,&has-width JCN
+		POP2r RTN
+		&has-width
+	STHkr #02 + LDZ2 STHkr #06 + LDZ2 !! ,&has-height JCN
+		POP2r RTN
+		&has-height
+
+	( y2 ) STHkr #06 + LDZ2
+	( y1 ) STHkr #02 + LDZ2 #0001 -- ( flip sign ) GTH2k SWP2?
+	&ver
+		( save ) DUP2 .Screen/y DEO2
+		( x1 ) STHkr LDZ2 #0001 -- .Screen/x DEO2 
+		OVRr STHr .Screen/pixel DEO
+		( x2 ) STHkr #04 + LDZ2 .Screen/x DEO2 
+		OVRr STHr .Screen/pixel DEO
+		( incr )
+		INC2 GTH2k ,&ver JCN
+	POP2
+	( x2 ) STHkr #04 + LDZ2
+	( x1 ) STHkr LDZ2 #0001 -- ( flip sign ) GTH2k SWP2?
+	&hor
+		( save ) DUP2 .Screen/x DEO2
+		( y1 ) STHkr #02 + LDZ2 #0001 -- .Screen/y DEO2 
+		OVRr STHr .Screen/pixel DEO
+		( y2 ) STHkr #06 + LDZ2 .Screen/y DEO2 
+		OVRr STHr .Screen/pixel DEO
+		( incr )
+		INC2 GTH2k ,&hor JCN
+	POP2
+	POPr 
+	.Screen/x DEO2
+	.Screen/y DEO2 
+	STHr .Screen/pixel DEO
+
+RTN
+
 @print-hex ( value* -- )
 	
 	&short ( value* -- )
@@ -164,6 +281,11 @@ RTN
 		DUP #09 GTH ,&above JCN #30 + RTN &above #09 - #60 + RTN
 
 RTN
+
+@hp-txt "HP $1
+@sp-txt "SP $1
+@xp-txt "XP $1
+
 
 @pointer-icn 80c0 e0f0 f8e0 1000
 
