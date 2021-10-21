@@ -126,29 +126,48 @@ RTN
 @draw-table ( -- )
 
 	.frame/x LDZ2 
-	.frame/y LDZ2 #0030 ++ 
+	.frame/y LDZ2 #0038 ++ 
 		#00 ;draw-card JSR2
 
 	.frame/x LDZ2 #0038 ++
-	.frame/y LDZ2 #0030 ++ 
-		#01 ;draw-card JSR2
+	.frame/y LDZ2 #0038 ++ 
+		#21 ;draw-card JSR2
 
 	.frame/x LDZ2 #0070 ++
-	.frame/y LDZ2 #0030 ++ 
-		#02 ;draw-card JSR2
+	.frame/y LDZ2 #0038 ++ 
+		#13 ;draw-card JSR2
 
 	.frame/x LDZ2 #00a8 ++
-	.frame/y LDZ2 #0030 ++ 
-		#03 ;draw-card JSR2
+	.frame/y LDZ2 #0038 ++ 
+		#36 ;draw-card JSR2
 
 	.frame/x LDZ2 #0014 ++ .Screen/x DEO2
-	.frame/y LDZ2 #0080 ++ .Screen/y DEO2
+	.frame/y LDZ2 #0084 ++ .Screen/y DEO2
 	;cursor-up-icn .Screen/addr DEO2
 	#03 .Screen/sprite DEO
 
 	.frame/x LDZ2
 	.frame/y LDZ2 #0090 ++
-		;placeholder-txt #02 ;draw-label JSR2
+		#03 ;draw-dialog JSR2
+
+RTN
+
+@draw-dialog ( x* y* id -- )
+
+	STH
+	.Screen/y DEO2
+	.Screen/x DEO2
+	( auto x ) #01 .Screen/auto DEO
+	#1800
+	&loop
+		( get offset ) DUP TOS
+		( find dialog ) STHkr TOS #0018 ** ;dialogs ++
+		( get char ) ++ LDA TOS 8** ;font ++ .Screen/addr DEO2
+		#02 .Screen/sprite DEO
+		INC GTHk ,&loop JCN
+	POP2
+	( auto none ) #00 .Screen/auto DEO
+	POPr
 
 RTN
 
@@ -180,9 +199,9 @@ RTN
 @draw-selection ( -- )
 
 	.frame/x LDZ2
-	.frame/y LDZ2 #0020 ++
+	.frame/y LDZ2 #0028 ++
 		[ #00 ;get-card-name JSR2 ]
-		#03
+		#02
 		;draw-label JSR2
 
 RTN
@@ -192,23 +211,23 @@ RTN
 	( HP )
 	.frame/x LDZ2 
 	.frame/y LDZ2 
-		OVR2 OVR2 #0010 ++ ;hp-txt #03 ;draw-label JSR2
-		OVR2 #0020 ++ OVR2 #0010 ++ .player/hp LDZ #02 ;draw-value JSR2
-		#02 #0a ;draw-ui-progress JSR2
+		OVR2 OVR2 #0010 ++ ;hp-txt #02 ;draw-label JSR2
+		OVR2 #0020 ++ OVR2 #0010 ++ .player/hp LDZ #01 ;draw-value JSR2
+		#20 #05 ;draw-ui-progress JSR2
 
 	( SP )
 	.frame/x LDZ2 #0038 ++ 
 	.frame/y LDZ2 
-		OVR2 OVR2 #0010 ++ ;sp-txt #03 ;draw-label JSR2
-		OVR2 #0020 ++ OVR2 #0010 ++ .player/sp LDZ #01 ;draw-value JSR2
-		#12 #05 ;draw-ui-progress JSR2
+		OVR2 OVR2 #0010 ++ ;sp-txt #02 ;draw-label JSR2
+		OVR2 #0020 ++ OVR2 #0010 ++ .player/sp LDZ #03 ;draw-value JSR2
+		#12 #0f ;draw-ui-progress JSR2
 
 	( XP )	
 	.frame/x LDZ2 #0070 ++ 
 	.frame/y LDZ2 
-		OVR2 OVR2 #0010 ++ ;xp-txt #03 ;draw-label JSR2
-		OVR2 #0020 ++ OVR2 #0010 ++ .player/xp LDZ #03 ;draw-value JSR2
-		#20 #0f ;draw-ui-progress JSR2
+		OVR2 OVR2 #0010 ++ ;xp-txt #02 ;draw-label JSR2
+		OVR2 #0020 ++ OVR2 #0010 ++ .player/xp LDZ #02 ;draw-value JSR2
+		#20 #0a ;draw-ui-progress JSR2
 
 RTN
 
@@ -220,7 +239,7 @@ RTN
 	( set addr ) ;progress-bg-icns .Screen/addr DEO2
 	#0600
 	&bg
-		( draw ) #03 .Screen/sprite DEO
+		( draw ) #02 .Screen/sprite DEO
 		INC GTHk ,&bg JCN
 	POP2
 	( auto none ) #00 .Screen/auto DEO
@@ -367,63 +386,5 @@ RTN
 
 RTN
 
-( strings )
-
-@placeholder-txt "You_survived_the_battle $1
-
-@hp-txt "HP $1
-@sp-txt "SP $1
-@xp-txt "XP $1
-
-@card-types
-	00 00 00 00 00 00 00 00 00 00 00 00 00 ( hearts )
-	01 01 01 01 01 01 01 01 01 01 01 01 01 ( diamonds )
-	02 02 02 02 02 02 02 02 02 02 02 02 02 ( spades )
-	03 03 03 03 03 03 03 03 03 03 03 03 03 ( clovers )
-	04 04 05 ( joker )
-
-@card-values
-	0b 02 03 04 05 06 07 08 09 0a 0b 0b 0b ( heart )
-	0b 02 03 04 05 06 07 08 09 0a 0b 0b 0b ( diamonds )
-	11 02 03 04 05 06 07 08 09 0a 0b 0d 0f ( spades )
-	11 02 03 04 05 06 07 08 09 0a 0b 0d 0f ( clovers )
-	15 15 00 ( joker )
-
-@card-glyphs
-	00 02 03 04 05 06 07 08 09 0a
-	22 14 20 1b 00 15 08 0b 00 00
-	00 0e 00
-
-@cards
-	&h01 "White_Mage_11 $1   &d01 "Red_Mage_11 $1     &s01 "Empress_17 $1  &c01 "Empress_17 $1
-	&h02 "Small_Potion_2 $1  &d02 "Buckler_2 $1       &s02 "Slime_2 $1     &c02 "Rat_2 $1
-	&h03 "Small_Potion_3 $1  &d03 "Buckler_3 $1       &s03 "Tunneler_3 $1  &c03 "Bat_3 $1
-	&h04 "Medium_Potion_4 $1 &d04 "Kite_4 $1          &s04 "Fiend_4 $1     &c04 "Imp_4 $1
-	&h05 "Medium_Potion_5 $1 &d05 "Kite_5 $1          &s05 "Drake_5 $1     &c05 "Goblin_5 $1
-	&h06 "Large_Potion_6 $1  &d06 "Heater_6 $1        &s06 "Specter_6 $1   &c06 "Orc_6 $1
-	&h07 "Large_Potion_7 $1  &d07 "Heater_7 $1        &s07 "Ghost_7 $1     &c07 "Ogre_7 $1
-	&h08 "Super_Potion_8 $1  &d08 "Tower_Shield_8 $1  &s08 "Elemental_8 $1 &c08 "Beholder_8 $1
-	&h09 "Super_Potion_9 $1  &d09 "Tower_Shield_9 $1  &s09 "Witch_9 $1     &c09 "Medusa_9 $1
-	&h0a "Super_Potion_10 $1 &d0a "Tower_Shield_10 $1 &s0a "Familiar_10 $1 &c0a "Demon_10 $1
-	&h0b "White_Mage_11 $1   &d0b "Red_Mage_11 $1     &s0b "Consort_11 $1  &c0b "Consort_11 $1
-	&h0c "White_Mage_11 $1   &d0c "Red_Mage_11 $1     &s0c "Queen_13 $1    &c0c "Queen_13 $1
-	&h0d "White_Mage_11 $1   &d0d "Red_Mage_11 $1     &s0d "Regnant_15 $1  &c0d "Regnant_15 $1
-	&j01 "Red_Donsol_21 $1
-	&j02 "Black_Donsol_21 $1
-
-@deck
-	:cards/h01 :cards/h02 :cards/h03 :cards/h04 :cards/h05 
-	:cards/h06 :cards/h07 :cards/h08 :cards/h09 :cards/h0a 
-	:cards/h0b :cards/h0c :cards/h0d
-	:cards/d01 :cards/d02 :cards/d03 :cards/d04 :cards/d05 
-	:cards/d06 :cards/d07 :cards/d08 :cards/d09 :cards/d0a 
-	:cards/d0b :cards/d0c :cards/d0d
-	:cards/s01 :cards/s02 :cards/s03 :cards/s04 :cards/s05 
-	:cards/s06 :cards/s07 :cards/s08 :cards/s09 :cards/s0a 
-	:cards/s0b :cards/s0c :cards/s0d
-	:cards/c01 :cards/c02 :cards/c03 :cards/c04 :cards/c05 
-	:cards/c06 :cards/c07 :cards/c08 :cards/c09 :cards/c0a 
-	:cards/c0b :cards/c0c :cards/c0d
-	:cards/j01 :cards/j02
-
+include src/strings.tal
 include src/assets.tal
