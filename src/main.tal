@@ -113,7 +113,18 @@ BRK
 @redraw ( -- )
 
 	;draw-ui JSR2
+	;draw-selection JSR2
 	( .frame #01 ;line-rect JSR2 )
+
+RTN
+
+@draw-selection ( -- )
+
+	.frame/x LDZ2
+	.frame/y LDZ2 #0028 ++
+		[ #00 ;get-card-name JSR2 ]
+		#03
+		;draw-label JSR2
 
 RTN
 
@@ -215,11 +226,26 @@ RTN
 
 RTN
 
+@get-card-name ( card -- name* )
+
+	POP ;deck LDA2
+
+RTN
+
 @get-char ( char -- addr* )
 
 	DUP #40 > OVR #5b < #0101 !! ,&no-uc JCN
 		#41 - TOS 8** ;letters-uc-icns ++ RTN
 		&no-uc
+	DUP #60 > OVR #7b < #0101 !! ,&no-lc JCN
+		#61 - TOS 8** ;letters-lc-icns ++ RTN
+		&no-lc
+	DUP #2f > OVR #3a < #0101 !! ,&no-num JCN
+		#30 - TOS 8** ;numbers-icns ++ RTN
+		&no-num
+	DUP #5f ! ,&no-space JCN
+		POP ;blank-icn RTN
+		&no-space
 	POP ;star-icn
 
 RTN
@@ -282,11 +308,42 @@ RTN
 
 RTN
 
+( strings )
+
 @hp-txt "HP $1
 @sp-txt "SP $1
 @xp-txt "XP $1
 
+@cards
+	&h01 "White_Mage_11 $1   &d01 "Red_Mage_11 $1     &s01 "Empress_17 $1  &c01 "Empress_17 $1
+	&h02 "Small_Potion_2 $1  &d02 "Buckler_2 $1       &s02 "Slime_2 $1     &c02 "Rat_2 $1
+	&h03 "Small_Potion_3 $1  &d03 "Buckler_3 $1       &s03 "Tunneler_3 $1  &c03 "Bat_3 $1
+	&h04 "Medium_Potion_4 $1 &d04 "Kite_4 $1          &s04 "Fiend_4 $1     &c04 "Imp_4 $1
+	&h05 "Medium_Potion_5 $1 &d05 "Kite_5 $1          &s05 "Drake_5 $1     &c05 "Goblin_5 $1
+	&h06 "Large_Potion_6 $1  &d06 "Heater_6 $1        &s06 "Specter_6 $1   &c06 "Orc_6 $1
+	&h07 "Large_Potion_7 $1  &d07 "Heater_7 $1        &s07 "Ghost_7 $1     &c07 "Ogre_7 $1
+	&h08 "Super_Potion_8 $1  &d08 "Tower_Shield_8 $1  &s08 "Elemental_8 $1 &c08 "Beholder_8 $1
+	&h09 "Super_Potion_9 $1  &d09 "Tower_Shield_9 $1  &s09 "Witch_9 $1     &c09 "Medusa_9 $1
+	&h0a "Super_Potion_10 $1 &d0a "Tower_Shield_10 $1 &s0a "Familiar_10 $1 &c0a "Demon_10 $1
+	&h0b "White_Mage_11 $1   &d0b "Red_Mage_11 $1     &s0b "Consort_11 $1  &c0b "Consort_11 $1
+	&h0c "White_Mage_11 $1   &d0c "Red_Mage_11 $1     &s0c "Queen_13 $1    &c0c "Queen_13 $1
+	&h0d "White_Mage_11 $1   &d0d "Red_Mage_11 $1     &s0d "Regnant_15 $1  &c0d "Regnant_15 $1
+	&j01 "Red_Donsol_21 $1
+	&j02 "Black_Donsol_21 $1
 
-@pointer-icn 80c0 e0f0 f8e0 1000
+@deck
+	:cards/h01 :cards/h02 :cards/h03 :cards/h04 :cards/h05 
+	:cards/h06 :cards/h07 :cards/h08 :cards/h09 :cards/h0a 
+	:cards/h0b :cards/h0c :cards/h0d
+	:cards/d01 :cards/d02 :cards/d03 :cards/d04 :cards/d05 
+	:cards/d06 :cards/d07 :cards/d08 :cards/d09 :cards/d0a 
+	:cards/d0b :cards/d0c :cards/d0d
+	:cards/s01 :cards/s02 :cards/s03 :cards/s04 :cards/s05 
+	:cards/s06 :cards/s07 :cards/s08 :cards/s09 :cards/s0a 
+	:cards/s0b :cards/s0c :cards/s0d
+	:cards/c01 :cards/c02 :cards/c03 :cards/c04 :cards/c05 
+	:cards/c06 :cards/c07 :cards/c08 :cards/c09 :cards/c0a 
+	:cards/c0b :cards/c0c :cards/c0d
+	:cards/j01 :cards/j02
 
 include src/assets.tal

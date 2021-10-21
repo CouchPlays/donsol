@@ -1,4 +1,7 @@
 
+@pointer-icn 
+	80c0 e0f0 f8e0 1000
+
 @cursors-icns
 	4060 381e 1e38 6040
 	0018 183c 7e66 c300
@@ -16,6 +19,9 @@
 
 @star-icn
 	082a 1c7f 1c2a 0800
+
+@blank-icn
+	0000 0000 0000 0000
 
 @letters-uc-icns
 	781c 3c36 3e66 66c3
@@ -45,56 +51,7 @@
 	c366 663c 1818 1818
 	7ec6 0c18 fe60 c3fe
 
-@numbers-icns
-	38c6 c6c6 c6c6 c638
-	8c78 1818 1818 187e
-	3c4e 860e 1c38 72fe
-	807e 0c10 7c0e 8e7c
-	0e1c 1c3c 6cff 0c1e
-	c6f8 40c0 fc0e ce7c
-	3ac4 c0c0 fcce ce7c
-	807e 3e0c 1830 60c0
-	807c cece 7cce ce7c
-	807c cece 7c18 3060
-
-@alphabet-icns
-	0000 0000 0000 0000
-	38c6 c6c6 c6c6 c638
-	8c78 1818 1818 187e
-	3c4e 860e 1c38 72fe
-	807e 0c10 7c0e 8e7c
-	0e1c 1c3c 6cff 0c1e
-	c6f8 40c0 fc0e ce7c
-	3ac4 c0c0 fcce ce7c
-	807e 3e0c 1830 60c0
-	807c cece 7cce ce7c
-	807c cece 7c18 3060
-	781c 3c36 3e66 66c3
-	ee73 636e 6363 63de
-	3c66 ccc0 c0c0 e67c
-	ee73 6363 6363 63de
-	fe66 6078 6063 667c
-	fe66 6078 6060 6060
-	3c66 c6c0 dec6 663c
-	c6c6 c6ce fee6 c6c6
-	3018 1818 1818 180c
-	1e0c 0c0c 0c1c 3860
-	c66c 6c78 786c 6cc6
-	e060 6060 6066 7e78
-	c6ee fed6 c6c6 c6c6
-	c6c6 e6f6 dece c6c6
-	7cce c6c6 c6c6 e67c
-	fc66 6666 6c60 60c0
-	7ce6 c6c6 c6c6 ce7f
-	ee73 666c 6666 63c3
-	3a66 603c 0606 665c
-	fe30 60c0 c0c2 c67c
-	e666 6666 6666 6e3f
-	c366 6666 6666 3c18
-	c3c3 c3d3 cbdf 7762
-	c3c3 663c 3c66 c3c3
-	c366 663c 1818 1818
-	7ec6 0c18 fe60 c3fe
+@letters-lc-icns
 	0000 3e66 6666 3b00
 	e060 607c 6666 7c00
 	0000 3c66 6066 3c00
@@ -121,6 +78,18 @@
 	0003 663c 183c 66c0
 	0000 e666 663e cc78
 	0000 7e0c 7e31 7e00
+
+@numbers-icns
+	38c6 c6c6 c6c6 c638
+	8c78 1818 1818 187e
+	3c4e 860e 1c38 72fe
+	807e 0c10 7c0e 8e7c
+	0e1c 1c3c 6cff 0c1e
+	c6f8 40c0 fc0e ce7c
+	3ac4 c0c0 fcce ce7c
+	807e 3e0c 1830 60c0
+	807c cece 7cce ce7c
+	807c cece 7c18 3060
 
 @spritesheet
 	0000 0000 0000 0000 0000 0000 0000 0000
