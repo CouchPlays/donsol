@@ -58,9 +58,13 @@
 |0100 ( -> )
 
 	( theme )  
-	#0ff9 .System/r DEO2 
-	#0f59 .System/g DEO2 
-	#0f59 .System/b DEO2
+	#0f7f .System/r DEO2 
+	#057f .System/g DEO2 
+	#057f .System/b DEO2
+
+	( resize )
+	#0120 .Screen/width DEO2
+	#00e0 .Screen/height DEO2
 
 	( vectors )
 	;on-button   .Controller/vector DEO2
@@ -114,14 +118,69 @@ BRK
 
 	;draw-ui JSR2
 	;draw-selection JSR2
+	;draw-table JSR2
 	( .frame #01 ;line-rect JSR2 )
+
+RTN
+
+@draw-table ( -- )
+
+	.frame/x LDZ2 
+	.frame/y LDZ2 #0030 ++ 
+		#00 ;draw-card JSR2
+
+	.frame/x LDZ2 #0038 ++
+	.frame/y LDZ2 #0030 ++ 
+		#01 ;draw-card JSR2
+
+	.frame/x LDZ2 #0070 ++
+	.frame/y LDZ2 #0030 ++ 
+		#02 ;draw-card JSR2
+
+	.frame/x LDZ2 #00a8 ++
+	.frame/y LDZ2 #0030 ++ 
+		#03 ;draw-card JSR2
+
+	.frame/x LDZ2 #0014 ++ .Screen/x DEO2
+	.frame/y LDZ2 #0080 ++ .Screen/y DEO2
+	;cursor-up-icn .Screen/addr DEO2
+	#03 .Screen/sprite DEO
+
+	.frame/x LDZ2
+	.frame/y LDZ2 #0090 ++
+		;placeholder-txt #02 ;draw-label JSR2
+
+RTN
+
+@draw-card ( x* y* id -- )
+
+	STH
+	.Screen/y DEO2
+	.Screen/x DEO2
+	STHr
+	( get card nametable )
+	TOS #0036 ** ;nametable ++ STH2
+	( auto x ) #01 .Screen/auto DEO
+	#3600
+	&loop
+		( get offset ) DUP TOS STH2kr ++ LDA 
+		( get tile ) #40 - TOS 10** ;spritesheet ++ .Screen/addr DEO2
+		( draw ) #81 .Screen/sprite DEO
+		DUP #06 MOD #05 ! ,&no-edge JCN
+			.Screen/x DEI2 #0030 -- .Screen/x DEO2
+			.Screen/y DEI2 #0008 ++ .Screen/y DEO2
+			&no-edge
+		INC GTHk ,&loop JCN
+	POP2
+	( auto none ) #00 .Screen/auto DEO
+	POP2r
 
 RTN
 
 @draw-selection ( -- )
 
 	.frame/x LDZ2
-	.frame/y LDZ2 #0028 ++
+	.frame/y LDZ2 #0020 ++
 		[ #00 ;get-card-name JSR2 ]
 		#03
 		;draw-label JSR2
@@ -310,9 +369,30 @@ RTN
 
 ( strings )
 
+@placeholder-txt "You_survived_the_battle $1
+
 @hp-txt "HP $1
 @sp-txt "SP $1
 @xp-txt "XP $1
+
+@card-types
+	00 00 00 00 00 00 00 00 00 00 00 00 00 ( hearts )
+	01 01 01 01 01 01 01 01 01 01 01 01 01 ( diamonds )
+	02 02 02 02 02 02 02 02 02 02 02 02 02 ( spades )
+	03 03 03 03 03 03 03 03 03 03 03 03 03 ( clovers )
+	04 04 05 ( joker )
+
+@card-values
+	0b 02 03 04 05 06 07 08 09 0a 0b 0b 0b ( heart )
+	0b 02 03 04 05 06 07 08 09 0a 0b 0b 0b ( diamonds )
+	11 02 03 04 05 06 07 08 09 0a 0b 0d 0f ( spades )
+	11 02 03 04 05 06 07 08 09 0a 0b 0d 0f ( clovers )
+	15 15 00 ( joker )
+
+@card-glyphs
+	00 02 03 04 05 06 07 08 09 0a
+	22 14 20 1b 00 15 08 0b 00 00
+	00 0e 00
 
 @cards
 	&h01 "White_Mage_11 $1   &d01 "Red_Mage_11 $1     &s01 "Empress_17 $1  &c01 "Empress_17 $1
