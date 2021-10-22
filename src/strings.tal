@@ -60,7 +60,7 @@
 	&j01 "Red_Donsol_21 $1
 	&j02 "Black_Donsol_21 $1
 
-@deck
+@card-names
 	:cards/h01 :cards/h02 :cards/h03 :cards/h04 :cards/h05 
 	:cards/h06 :cards/h07 :cards/h08 :cards/h09 :cards/h0a 
 	:cards/h0b :cards/h0c :cards/h0d
