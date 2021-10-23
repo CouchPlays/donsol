@@ -57,8 +57,8 @@
 	&h0b "White_Mage_11 $1   &d0b "Red_Mage_11 $1     &s0b "Consort_11 $1  &c0b "Consort_11 $1
 	&h0c "White_Mage_11 $1   &d0c "Red_Mage_11 $1     &s0c "Queen_13 $1    &c0c "Queen_13 $1
 	&h0d "White_Mage_11 $1   &d0d "Red_Mage_11 $1     &s0d "Regnant_15 $1  &c0d "Regnant_15 $1
-	&j01 "Red_Donsol_21 $1
-	&j02 "Black_Donsol_21 $1
+	&j01 "Red_Donsol_21 $1   &j02 "Black_Donsol_21 $1
+	&b00 5f $1
 
 @card-names
 	:cards/h01 :cards/h02 :cards/h03 :cards/h04 :cards/h05 
