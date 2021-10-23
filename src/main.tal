@@ -51,7 +51,7 @@
 @player
 	&hp $1 &hp-tween $1
 	&sp $1 &sp-tween $1
-	&sp-max $1 &xp $1 
+	&dp $1 &xp $1 
 	&run $1 &sick $1
 @table
 	&a $1 &b $1 &c $1 &d $1 &selection $1
@@ -163,7 +163,7 @@ BRK
 	;pull-card JSR2 #00 ;put-card JSR2
 	#2d #01 ;put-card JSR2
 	#18 #02 ;put-card JSR2
-	;pull-card JSR2 #03 ;put-card JSR2
+	#21 #03 ;put-card JSR2
 
 	;redraw JSR2
 	;dialogs/entered ;draw-dialog JSR2
@@ -207,20 +207,20 @@ RTN
 
 RTN
 
-@use-card ( id -- )
+@pick-card ( id -- )
 
 	DUP #36 < ,&not-flipped JCN
 		POP RTN
 		&not-flipped
 	DUP TOS ;card-types ++ LDA
 	( route card type )
-	DUP #00 = ;use-potion JCN2
-	DUP #01 = ;use-shield JCN2
-	DUP ;use-enemy JCN2
+	DUP #00 = ;pick-potion JCN2
+	DUP #01 = ;pick-shield JCN2
+	DUP ;pick-enemy JCN2
 
 RTN
 
-@use-potion ( card type -- )
+@pick-potion ( card type -- )
 
 	POP
 	.player/sick LDZ #01 ! ,&no-sick JCN
@@ -241,11 +241,13 @@ RTN
 
 RTN
 
-@use-shield ( card type -- )
+@pick-shield ( card type -- )
 
 	POP
 	( get ) TOS ;card-values ++ LDA
-	( set ) .player/sp STZ
+	( set ) .player/sp STZ 
+	( set max durability ) #16 .player/dp STZ
+	( set sick ) #00 .player/sick STZ
 	( set xp ) .player/xp LDZ INC .player/xp STZ
 	;draw-status JSR2
 	;dialogs/shield ;draw-dialog JSR2
@@ -253,15 +255,34 @@ RTN
 
 RTN
 
-@use-enemy ( card type -- )
+@pick-enemy ( card type -- )
 
 	POP
 	( get ) TOS ;card-values ++ LDA
-	( set ) .player/hp LDZ SWP - .player/hp STZ
-	( set xp ) .player/xp LDZ INC .player/xp STZ
-	;draw-status JSR2
-	;dialogs/unshielded ;draw-dialog JSR2
-	;play-attack JSR2
+	.player/sp LDZ ,&shielded JCN
+	&unshielded
+		( set ) .player/hp LDZ SWP - .player/hp STZ
+		( set sick ) #00 .player/sick STZ
+		( set xp ) .player/xp LDZ INC .player/xp STZ
+		;draw-status JSR2
+		;dialogs/unshielded ;draw-dialog JSR2
+		;play-attack JSR2
+	RTN
+	&shielded ( value -- )
+		( check if breaking shield )
+		DUP INC .player/dp LDZ > ,&breaking JCN
+		POP
+		;dialogs/shielding ;draw-dialog JSR2
+		RTN
+
+	&blocking ( value -- )
+		POP
+		;dialogs/blocking ;draw-dialog JSR2
+		RTN
+		
+	&breaking ( value -- )
+		;dialogs/breaking ;draw-dialog JSR2
+		POP
 
 RTN
 
@@ -291,7 +312,7 @@ RTN
 	( erase old selection ) #00 ;draw-selection JSR2
 
 	OVR #00 = ,&no-use JCN
-		DUP .table + LDZ ;use-card JSR2
+		DUP .table + LDZ ;pick-card JSR2
 		DUP ;flip-card JSR2
 		&no-use
 	4MOD .table/selection STZ
