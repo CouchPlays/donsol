@@ -40,6 +40,7 @@
 |80 @Controller [ &vector $2 &button  $1 &key    $1 ]
 |90 @Mouse      [ &vector $2 &x       $2 &y      $2 &state $1 &chord $1 ]
 |a0 @File       [ &vector $2 &success $2 &offset $2 &pad   $2 &name  $2 &length $2 &load $2 &save $2 ]
+|b0 @DateTime   [ &year   $2 &month    $1 &day    $1 &hour  $1 &minute $1 &second $1 &dotw $1 &doty   $2 &isdst $1 ]
 
 ( variables )
 
@@ -162,7 +163,7 @@ BRK
 @start-game ( -- )
 
 	( reset player )
-	#10 DUP .player/hp STZ .player/hp-tween STZ
+	#15 DUP .player/hp STZ .player/hp-tween STZ
 	#0000 .player/sp STZ2
 	#00 .player/xp STZ
 
@@ -170,9 +171,9 @@ BRK
 	;init-deck JSR2
 	;shuffle-deck JSR2
 	;pull-card JSR2 #00 ;put-card JSR2
-	#27 #01 ;put-card JSR2
-	#15 #02 ;put-card JSR2
-	#21 #03 ;put-card JSR2
+	;pull-card JSR2 #01 ;put-card JSR2
+	;pull-card JSR2 #02 ;put-card JSR2
+	;pull-card JSR2 #03 ;put-card JSR2
 
 	;redraw JSR2
 	;dialogs/entered ;draw-dialog JSR2
@@ -191,6 +192,25 @@ RTN
 RTN
 
 @shuffle-deck ( -- )
+
+	( first shuffle )
+	#3600
+	&a
+		DUPk
+			( seed ) .DateTime/month DEI2 + * .DateTime/day DEI2 + + #36 MOD
+			( a b ) OVR .deck/cards + LDZ OVR .deck/cards + LDZ
+			( b a ) SWP2 STH .deck/cards + STZ STHr .deck/cards + STZ
+		INC GTHk ,&a JCN
+	POP2
+	( second shuffle )
+	#3600
+	&b
+		DUPk
+			( seed ) .DateTime/hour DEI2 + * .DateTime/minute DEI2 + + #36 MOD
+			( a b ) OVR .deck/cards + LDZ OVR .deck/cards + LDZ
+			( b a ) SWP2 STH .deck/cards + STZ STHr .deck/cards + STZ
+		INC GTHk ,&b JCN
+	POP2
 
 RTN
 
@@ -333,15 +353,6 @@ RTN
 
 RTN
 
-@flip-card ( table -- )
-
-	DUP .table + LDZ #36 = ,&skip JCN
-		#36 SWP .table + STZ
-		;draw-table JSR2
-	&skip
-
-RTN
-
 @select ( id state -- )
 
 	SWP 
@@ -363,11 +374,22 @@ RTN
 	#01 ;draw-selection JSR2
 	POP
 
-	( TODO; End deck )
+RTN
+
+@flip-card ( table -- )
+
+	DUP .table + LDZ #36 = ,&skip JCN
+		#36 SWP .table + STZ
+		;draw-table JSR2
+
+		( TODO; End deck )
 	
-	( TODO: End room )
-	;count-table JSR2 #04 ,&no-room-complete JCN
-		&no-room-complete
+		( TODO: End room )
+		;count-table JSR2 #04 ! ,&no-room-complete JCN
+			#aa DEBUG
+			&no-room-complete
+
+	&skip
 
 RTN
 
