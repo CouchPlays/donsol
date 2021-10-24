@@ -161,8 +161,8 @@ BRK
 	;init-deck JSR2
 	;shuffle-deck JSR2
 	;pull-card JSR2 #00 ;put-card JSR2
-	#2d #01 ;put-card JSR2
-	#18 #02 ;put-card JSR2
+	#27 #01 ;put-card JSR2
+	#15 #02 ;put-card JSR2
 	#21 #03 ;put-card JSR2
 
 	;redraw JSR2
@@ -271,16 +271,20 @@ RTN
 	&shielded ( value -- )
 		( check if breaking shield )
 		DUP INC .player/dp LDZ > ,&breaking JCN
+		( durability ) DUP .player/dp STZ
 		POP
+		;draw-status JSR2
 		;dialogs/shielding ;draw-dialog JSR2
 		RTN
 
 	&blocking ( value -- )
 		POP
+		;draw-status JSR2
 		;dialogs/blocking ;draw-dialog JSR2
 		RTN
 		
 	&breaking ( value -- )
+		;draw-status JSR2
 		;dialogs/breaking ;draw-dialog JSR2
 		POP
 
@@ -446,6 +450,11 @@ RTN
 		OVR2 OVR2 #0010 ++ ;sp-txt #02 ;draw-label JSR2
 		OVR2 #0020 ++ OVR2 #0010 ++ .player/sp-tween LDZ #03 ;draw-value JSR2
 		.player/sp-tween LDZ #0f ;draw-ui-progress JSR2
+	( durability )
+	.frame/x LDZ2 #0048 ++ .Screen/x DEO2
+	.frame/y LDZ2 #0010 ++ .Screen/y DEO2
+	.player/dp LDZ TOS ;card-glyphs ++ LDA ;get-char JSR2 .Screen/addr DEO2
+	#03 .Screen/sprite DEO
 
 	( XP )	
 	.frame/x LDZ2 #0070 ++ 
@@ -540,7 +549,7 @@ RTN
 	DUP #2f > OVR #3a < #0101 !! ,&no-num JCN
 		#30 - TOS 8** ;numbers-icns ++ RTN
 		&no-num
-	DUP #5f ! ,&no-space JCN
+	DUP #5f ! OVR #00 ! #0000 == ,&no-space JCN
 		POP ;blank-icn RTN
 		&no-space
 	POP ;star-icn
