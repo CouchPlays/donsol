@@ -258,35 +258,65 @@ RTN
 @pick-enemy ( card type -- )
 
 	POP
+	( set sick ) #00 .player/sick STZ
+	( set xp ) .player/xp LDZ INC .player/xp STZ
 	( get ) TOS ;card-values ++ LDA
-	.player/sp LDZ ,&shielded JCN
+	.player/sp LDZ ,&shielding JCN
+
 	&unshielded
-		( set ) .player/hp LDZ SWP - .player/hp STZ
-		( set sick ) #00 .player/sick STZ
-		( set xp ) .player/xp LDZ INC .player/xp STZ
+		( damages ) ;take-damages JSR2
+		( test death ) .player/hp LDZ #00 = ;&death JCN2
 		;draw-status JSR2
 		;dialogs/unshielded ;draw-dialog JSR2
 		;play-attack JSR2
-	RTN
-	&shielded ( value -- )
-		( check if breaking shield )
-		DUP INC .player/dp LDZ > ,&breaking JCN
-		( durability ) DUP .player/dp STZ
-		POP
-		;draw-status JSR2
-		;dialogs/shielding ;draw-dialog JSR2
 		RTN
 
-	&blocking ( value -- )
-		POP
+	&shielding ( value -- )
+		( test breaking ) DUP INC .player/dp LDZ > ,&breaking JCN
+		( test blocking ) DUP .player/sp LDZ < ,&blocking JCN
+		( durability ) DUP .player/dp STZ
+		( damages ) .player/sp LDZ - ;take-damages JSR2
+		( test death ) .player/hp LDZ #00 = ,&death JCN
 		;draw-status JSR2
-		;dialogs/blocking ;draw-dialog JSR2
+		;dialogs/damages ;draw-dialog JSR2
+		;play-shielding JSR2
 		RTN
-		
+
 	&breaking ( value -- )
+		( break shield ) #00 DUP .player/sp STZ .player/dp STZ
+		( damages ) ;take-damages JSR2
+		( test death ) .player/hp LDZ #00 = ,&death JCN
 		;draw-status JSR2
 		;dialogs/breaking ;draw-dialog JSR2
+		;play-breaking JSR2
+		POP RTN
+
+	&blocking ( value -- )
+		( durability ) .player/dp STZ
+		;draw-status JSR2
+		;dialogs/blocking ;draw-dialog JSR2
+		;play-blocking JSR2
+		RTN
+
+	&death ( -- )
+		;dialogs/death ;draw-dialog JSR2
+		;play-death JSR2
+
+RTN
+
+@take-damages ( mod -- )
+
+	( negative )
+	DUP #80 < ,&no-neg JCN
 		POP
+		RTN
+		&no-neg
+	( killing ) 
+	DUP .player/hp LDZ < ,&no-kill JCN
+		POP #00 .player/hp STZ
+		RTN
+		&no-kill
+	.player/hp LDZ SWP - .player/hp STZ
 
 RTN
 
@@ -338,6 +368,22 @@ RTN
 RTN
 
 @play-attack ( -- )
+
+RTN
+
+@play-shielding ( -- )
+
+RTN
+
+@play-blocking ( -- )
+
+RTN
+
+@play-breaking ( -- )
+
+RTN
+
+@play-death ( -- )
 
 RTN
 
