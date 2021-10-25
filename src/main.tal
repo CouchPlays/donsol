@@ -2,11 +2,6 @@
 	Donsol
 	TODO
 		- Scale progress bar for values
-		- Reshuffle if first hand is impossible
-		- Blink cursor when changing room
-		- Run mecanics
-		- Run UI
-		- Restart UX
 		- Win state
 		- Death state
 		- Difficulty settings
@@ -111,6 +106,11 @@ BRK
 	( table timer )
 	.table/timer LDZ #00 = ,&no-timer JCN
 		.table/timer LDZ #01 - [ DUP ] .table/timer STZ
+		( blink cursor )
+		.cursor/x LDZ2 .Screen/x DEO2
+		.cursor/y LDZ2 .Screen/y DEO2
+		#41 .table/timer LDZ #02 AND + .Screen/sprite DEO
+		( auto enter )
 		#00 ! ,&no-timer-end JCN
 			;enter-room JSR2
 			&no-timer-end
@@ -166,12 +166,17 @@ BRK
 
 @on-mouse ( -> )
 
+	( run button )
+	.Mouse/state DEI #10 ! ,&no-mouse2 JCN
+		;run JSR2
+		&no-mouse2
+
 	( hover card )
 	.Mouse/y DEI2 .frame/y LDZ2 #0030 ++ -- #0048 <<
 	.Mouse/x DEI2 .frame/x LDZ2 -- #00e0 <<
 		#0101 !! ,&no-hover JCN
 			.Mouse/x DEI2 .frame/x LDZ2 -- #0038 // TOB 
-			.Mouse/state DEI #00 !
+			.Mouse/state DEI #01 =
 				;select JSR2
 			( release ) #00 .Mouse/state DEO
 			&no-hover
@@ -261,6 +266,13 @@ RTN
 
 	.table + STZ
 	;draw-table JSR2
+
+RTN
+
+@return-card ( card -- )
+
+	.deck/length LDZ .deck/cards + STZ
+	.deck/length LDZ INC .deck/length STZ
 
 RTN
 
@@ -377,11 +389,11 @@ RTN
 
 RTN
 
-@return-card ( -- )
-
-RTN
-
 @select ( id state -- )
+
+	.player/hp LDZ #00 > ,&alive JCN
+		POP2 RTN
+		&alive
 
 	SWP 
 	( skip changed if has state )
@@ -453,11 +465,18 @@ RTN
 
 @can-run ( -- flag )
 
+	( can always run in first room )
+	.deck/length LDZ ;count-table JSR2 #3200 !! ,&started JCN
+		#01 RTN
+		&started
+
 	.mode LDZ
 	( When all monsters in the room have been dealt with, 
 		or when the player has not escaped the previous room. )
 	[ #00 !~ ] ,&no-easy JCN
-		;count-monsters JSR2 .player/ran LDZ #0000 !! NIP RTN
+		;count-monsters JSR2 #00 = 
+		.player/ran LDZ #00 = 
+			#0000 !! NIP RTN
 		&no-easy
 	( When the player has not escaped the previous room. )
 	[ #01 !~ ] ,&no-normal JCN
@@ -473,7 +492,27 @@ RTN
 
 @run ( -- )
 
-	#aa DEBUG
+	.player/hp LDZ #00 > ,&alive JCN
+		;start-game JSR2
+		;dialogs/easy ;draw-dialog JSR2
+		RTN
+		&alive
+
+	;can-run JSR2 ,&continue JCN
+		;dialogs/cannot_run ;draw-dialog JSR2
+		RTN
+		&continue
+
+	( return cards )
+	#0400
+	&count
+		DUP .table + LDZ #36 = ,&skip JCN
+		DUP .table + LDZ ;return-card JSR2
+		&skip
+		INC GTHk ,&count JCN
+	POP2
+	#01 .player/ran STZ
+	;enter-room JSR2
 
 RTN
 
