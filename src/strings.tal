@@ -31,6 +31,9 @@
 @xp-txt "XP $1
 @run-txt "RUN $1
 
+@shield-ratios
+	00 02 05 09 10 16 1a 1c 20 23 26 29
+
 @card-types
 	00 00 00 00 00 00 00 00 00 00 00 00 00 ( hearts )
 	01 01 01 01 01 01 01 01 01 01 01 01 01 ( diamonds )
