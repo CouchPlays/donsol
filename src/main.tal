@@ -29,7 +29,7 @@
 
 %RTN { JMP2r }
 %TOB { NIP } %TOS  { #00 SWP }
-%MOD  { DIVk MUL SUB }
+%MOD  { DIVk MUL SUB } %MOD2 { DIV2k MUL2 SUB2 }
 %BRK? { #01 JCN BRK }
 %SWP? { #01 JCN SWP } %SWP2? { #01 JCN SWP2 }
 
@@ -153,6 +153,8 @@ BRK
 
 @on-frame-menu ( -> )
 
+	( nothing.. )
+
 BRK
 
 @start-menu ( -- )
@@ -163,6 +165,17 @@ BRK
 RTN
 
 @draw-menu ( -- )
+
+	( draw castle )
+
+	#0320 #0000
+	&loop
+		( x ) DUP2 #0020 MOD2 8** .frame/x LDZ2 ++ #0010 -- .Screen/x DEO2
+		( y ) DUP2 #0020 DIV2 8** .frame/y LDZ2 ++ #0040 -- .Screen/y DEO2
+		( addr ) DUP2 ;splash-table ++ LDA #40 - TOS 10** ;spritesheet ++ .Screen/addr DEO2
+		( draw ) #81 .Screen/sprite DEO
+		INC2 GTH2k ,&loop JCN
+	POP2 POP2
 
 	&options
 	( easy )
@@ -932,12 +945,12 @@ RTN
 @clear-screen ( -- )
 
 	;blank-icn .Screen/addr DEO2
-	.frame/y2 LDZ2 .frame/y LDZ2 -- 8// NIP #00
+	.Screen/height DEI2 8// NIP #00
 	&y
-		DUP TOS 8** .frame/y LDZ2 ++ .Screen/y DEO2
-		.frame/x2 LDZ2 .frame/x LDZ2 -- 8// NIP #00
+		DUP TOS 8** .Screen/y DEO2
+		.Screen/width DEI2 8// NIP #00
 		&x
-			DUP TOS 8** .frame/x LDZ2 ++ .Screen/x DEO2
+			DUP TOS 8** .Screen/x DEO2
 			#01 .Screen/sprite DEO
 			INC GTHk ,&x JCN
 		POP2
