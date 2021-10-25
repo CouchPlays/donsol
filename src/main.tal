@@ -1,10 +1,9 @@
  ( 
 	Donsol
 	TODO
-		- Scale progress bar for values
 		- Win state
 		- Death state
-		- Difficulty settings
+		- Keep score
  )
 
 %+  { ADD }  %-  { SUB }  %*  { MUL }  %/  { NEQ }
@@ -129,6 +128,26 @@ RTN
 BRK
 
 @on-mouse-menu ( -> )
+
+	;draw-cursor JSR2
+	.Mouse/state DEI #00 = ,&no-click JCN
+		;go-game JSR2 BRK
+		&no-click
+
+	.Mouse/y DEI2 .frame/y LDZ2 -- 8// NIP #11 ! ,&skip JCN
+		.Mouse/x DEI2 .frame/x LDZ2 -- 8// NIP
+		DUP #09 > ,&no-easy JCN
+			#00 ;set-mode JSR2 POP BRK
+			&no-easy
+		DUP #11 > ,&no-normal JCN
+			#01 ;set-mode JSR2 POP BRK
+			&no-normal
+		DUP #18 > ,&no-hard JCN
+			#02 ;set-mode JSR2 POP BRK
+			&no-hard
+		POP
+		#00 ;set-mode JSR2
+		&skip
 
 BRK
 
@@ -269,6 +288,16 @@ BRK
 BRK
 
 ( core )
+
+@set-mode ( mode -- )
+
+	DUP .mode LDZ ! ,&changed JCN
+		POP RTN
+		&changed
+	.mode STZ
+	;draw-menu/options JSR2
+
+RTN
 
 @start-game ( -- )
 
