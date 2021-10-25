@@ -29,6 +29,7 @@
 @hp-txt "HP $1
 @sp-txt "SP $1
 @xp-txt "XP $1
+@run-txt "RUN $1
 
 @card-types
 	00 00 00 00 00 00 00 00 00 00 00 00 00 ( hearts )
