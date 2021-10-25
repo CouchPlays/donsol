@@ -80,11 +80,6 @@
 	#0120 .Screen/width DEO2
 	#00e0 .Screen/height DEO2
 
-	( vectors )
-	;on-button   .Controller/vector DEO2
-	;on-mouse    .Mouse/vector DEO2
-	;on-frame    .Screen/vector DEO2
-
 	( place )
 	.Screen/width DEI2 2// 
 	DUP2 WIDTH 2// -- .frame/x STZ2
@@ -97,11 +92,98 @@
 	#0a .player/sp STZ
 	#0b .player/xp STZ
 
-	;start-game JSR2
+	;go-menu JSR2
 
 BRK
 
-@on-frame ( -> )
+( menu )
+
+@go-menu ( -- )
+
+	;on-button-menu   .Controller/vector DEO2
+	;on-mouse-menu    .Mouse/vector DEO2
+	;on-frame-menu    .Screen/vector DEO2
+
+	;start-menu JSR2
+
+RTN
+
+@on-button-menu ( -> )
+
+	.Controller/button DEI 
+	[ #01 ] !~ ,&no-a JCN
+		;go-game JSR2 POP BRK
+		&no-a
+	[ #40 ] !~ ,&no-left JCN
+		( clamp ) .mode LDZ #01 < ,&no-left JCN
+		.mode LDZ #01 - .mode STZ
+		;draw-menu/options JSR2 POP BRK
+		&no-left
+	[ #80 ] !~ ,&no-right JCN
+		( clamp ) .mode LDZ #01 > ,&no-right JCN
+		.mode LDZ INC .mode STZ
+		;draw-menu/options JSR2 POP BRK
+		&no-right
+	POP
+
+BRK
+
+@on-mouse-menu ( -> )
+
+BRK
+
+@on-frame-menu ( -> )
+
+BRK
+
+@start-menu ( -- )
+
+	;clear-screen JSR2
+	;draw-menu JSR2
+
+RTN
+
+@draw-menu ( -- )
+
+	&options
+	( easy )
+	.frame/x LDZ2 WIDTH 2// #0048 -- ++ 
+	.frame/y LDZ2 #0078 ++
+		#0010 ++ ;easy-txt #02 [ .mode LDZ #00 = + ] ;draw-label JSR2
+	.Screen/x DEI2 #002c -- .Screen/x DEO2
+	;cursor-hor-icn .Screen/addr DEO2
+	#01 [ .mode LDZ #00 = * ] .Screen/sprite DEO
+	
+	( normal )
+	.frame/x LDZ2 WIDTH 2// #0018 -- ++ 
+	.frame/y LDZ2 #0078 ++
+		#0010 ++ ;normal-txt #02 [ .mode LDZ #01 = + ] ;draw-label JSR2
+	.Screen/x DEI2 #003c -- .Screen/x DEO2
+	;cursor-hor-icn .Screen/addr DEO2
+	#01 [ .mode LDZ #01 = * ] .Screen/sprite DEO
+	( hard )
+	.frame/x LDZ2 WIDTH 2// #0028 ++ ++ 
+	.frame/y LDZ2 #0078 ++
+		#0010 ++ ;hard-txt #02 [ .mode LDZ #02 = + ] ;draw-label JSR2
+	.Screen/x DEI2 #002c -- .Screen/x DEO2
+	;cursor-hor-icn .Screen/addr DEO2
+	#01 [ .mode LDZ #02 = * ] .Screen/sprite DEO
+
+RTN
+
+( game )
+
+@go-game ( -- )
+
+	;on-button-game   .Controller/vector DEO2
+	;on-mouse-game    .Mouse/vector DEO2
+	;on-frame-game    .Screen/vector DEO2
+
+	;start-game JSR2
+
+RTN
+
+@on-frame-game ( -> )
 
 	( table timer )
 	.table/timer LDZ #00 = ,&no-timer JCN
@@ -142,7 +224,7 @@ BRK
 
 BRK
 
-@on-button ( -> )
+@on-button-game ( -> )
 	
 	.Controller/button DEI 
 	[ #01 ] !~ ,&no-a JCN
@@ -152,7 +234,7 @@ BRK
 		;run JSR2 POP BRK
 		&no-b
 	[ #08 ] !~ ,&no-sel JCN
-		( restart key, temp ) ;start-game JSR2 POP BRK
+		;go-menu JSR2 POP BRK
 		&no-sel
 	#04 SFT
 	[ #04 ] !~ ,&no-left JCN
@@ -165,7 +247,7 @@ BRK
 
 BRK
 
-@on-mouse ( -> )
+@on-mouse-game ( -> )
 
 	( run button )
 	.Mouse/state DEI #10 ! ,&no-mouse2 JCN
@@ -200,7 +282,9 @@ BRK
 	( start deck )
 	;init-deck JSR2
 	;shuffle-deck JSR2
-	;dialogs/entered ;draw-dialog JSR2
+
+	;clear-screen JSR2
+	;dialogs/modes .mode LDZ TOS 2** ++ LDA2 ;draw-dialog JSR2
 	;enter-room JSR2
 
 RTN
@@ -813,6 +897,23 @@ RTN
 		POP ;blank-icn RTN
 		&no-space
 	POP ;star-icn
+
+RTN
+
+@clear-screen ( -- )
+
+	;blank-icn .Screen/addr DEO2
+	.frame/y2 LDZ2 .frame/y LDZ2 -- 8// NIP #00
+	&y
+		DUP TOS 8** .frame/y LDZ2 ++ .Screen/y DEO2
+		.frame/x2 LDZ2 .frame/x LDZ2 -- 8// NIP #00
+		&x
+			DUP TOS 8** .frame/x LDZ2 ++ .Screen/x DEO2
+			#01 .Screen/sprite DEO
+			INC GTHk ,&x JCN
+		POP2
+		INC GTHk ,&y JCN
+	POP2
 
 RTN
 
