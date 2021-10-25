@@ -676,7 +676,7 @@ RTN
 	.frame/y LDZ2 
 		OVR2 OVR2 #0010 ++ ;hp-txt #02 ;draw-label JSR2
 		OVR2 #0020 ++ OVR2 #0010 ++ .player/hp-tween LDZ #01 ;draw-value JSR2
-		.player/hp-tween LDZ #05 ;draw-ui-progress JSR2
+		.player/hp-tween LDZ [ TOS ;health-ratios ++ LDA ] #05 ;draw-ui-progress JSR2
 	( sick )
 	.frame/x LDZ2 #0010 ++ .Screen/x DEO2
 	.frame/y LDZ2 #0010 ++ .Screen/y DEO2
