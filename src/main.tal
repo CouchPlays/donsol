@@ -430,17 +430,16 @@ RTN
 	POP
 	.player/sick LDZ #01 ! ,&no-sick JCN
 		;dialogs/sickness ;draw-dialog JSR2
-		;play-error JSR2 POP RTN
+		POP RTN
 		&no-sick
 	.player/hp LDZ #15 ! ,&no-waste JCN
 		;dialogs/waste ;draw-dialog JSR2
-		;play-error JSR2 POP RTN
+		POP RTN
 		&no-waste
 	( get ) TOS ;card-values ++ LDA .player/hp LDZ +
 	( set ) #15 LTHk SWP? POP .player/hp STZ
 	( set sick ) #01 .player/sick STZ
 	;dialogs/potion ;draw-dialog JSR2
-	;play-potion JSR2
 
 RTN
 
@@ -452,7 +451,6 @@ RTN
 	( set max durability ) #16 .player/dp STZ
 	( set sick ) #00 .player/sick STZ
 	;dialogs/shield ;draw-dialog JSR2
-	;play-shield JSR2
 
 RTN
 
@@ -467,7 +465,6 @@ RTN
 		( damages ) ;take-damages JSR2
 		( test death ) .player/hp LDZ #00 = ;&death JCN2
 		;dialogs/unshielded ;draw-dialog JSR2
-		;play-attack JSR2
 		RTN
 
 	&shielding ( value -- )
@@ -477,7 +474,6 @@ RTN
 		( damages ) .player/sp LDZ - ;take-damages JSR2
 		( test death ) .player/hp LDZ #00 = ,&death JCN
 		;dialogs/damages ;draw-dialog JSR2
-		;play-shielding JSR2
 		RTN
 
 	&breaking ( value -- )
@@ -485,18 +481,15 @@ RTN
 		( damages ) ;take-damages JSR2
 		( test death ) .player/hp LDZ #00 = ,&death JCN
 		;dialogs/breaking ;draw-dialog JSR2
-		;play-breaking JSR2
 		RTN
 
 	&blocking ( value -- )
 		( durability ) .player/dp STZ
 		;dialogs/blocking ;draw-dialog JSR2
-		;play-blocking JSR2
 		RTN
 
 	&death ( -- )
 		;dialogs/death ;draw-dialog JSR2
-		;play-death JSR2
 
 RTN
 
@@ -652,38 +645,6 @@ RTN
 
 RTN
 
-@play-error ( -- )
-
-RTN
-
-@play-potion ( -- )
-
-RTN
-
-@play-shield ( -- )
-
-RTN
-
-@play-attack ( -- )
-
-RTN
-
-@play-shielding ( -- )
-
-RTN
-
-@play-blocking ( -- )
-
-RTN
-
-@play-breaking ( -- )
-
-RTN
-
-@play-death ( -- )
-
-RTN
-
 @redraw ( -- )
 
 	;draw-status JSR2
@@ -695,22 +656,20 @@ RTN
 
 @draw-table ( -- )
 
-	( TODO: turn into a loop )
-	.frame/x LDZ2 
-	.frame/y LDZ2 #0030 ++ 
+	.frame/x LDZ2 .frame/y LDZ2
+	OVR2 
+	OVR2 #0030 ++ 
 		.table/a LDZ ;draw-card JSR2
-
-	.frame/x LDZ2 #0038 ++
-	.frame/y LDZ2 #0030 ++ 
+	OVR2 #0038 ++
+	OVR2 #0030 ++ 
 		.table/b LDZ ;draw-card JSR2
-
-	.frame/x LDZ2 #0070 ++
-	.frame/y LDZ2 #0030 ++ 
+	OVR2 #0070 ++
+	OVR2 #0030 ++ 
 		.table/c LDZ ;draw-card JSR2
-
-	.frame/x LDZ2 #00a8 ++
-	.frame/y LDZ2 #0030 ++ 
+	OVR2 #00a8 ++
+	OVR2 #0030 ++ 
 		.table/d LDZ ;draw-card JSR2
+	POP2 POP2
 
 RTN
 
@@ -796,7 +755,7 @@ RTN
 
 	.frame/x LDZ2 #0014 ++ [ .table/selection LDZ TOS #0038 ** ++ ] .Screen/x DEO2
 	.frame/y LDZ2 #007c ++ .Screen/y DEO2
-	;cursor-up-icn .Screen/addr DEO2
+	;cursor-ver-icn .Screen/addr DEO2
 		STHr #03 * .Screen/sprite DEO
 
 RTN
