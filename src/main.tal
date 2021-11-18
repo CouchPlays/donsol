@@ -909,5 +909,6 @@ RTN
 
 RTN
 
-include src/strings.tal
-include src/assets.tal
+~src/strings.tal
+~src/assets.tal
+
