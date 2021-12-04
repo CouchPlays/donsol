@@ -1,27 +1,27 @@
 
 @dialogs
-	( clear )     0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 
+	( clear )     0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
 	( potion )
-	&potion       2333 3900 2836 2532 2f00 2500 3433 382d 3332 4000 0000 0000 
-	&sickness     2333 3900 2a29 2930 0037 2d27 2f40 0000 0000 0000 0000 0000 
-	&waste        2333 3900 3b25 3738 2928 0025 0034 3338 2d33 323f 0000 0000 
+	&potion       2333 3900 2836 2532 2f00 2500 3433 382d 3332 4000 0000 0000
+	&sickness     2333 3900 2a29 2930 0037 2d27 2f40 0000 0000 0000 0000 0000
+	&waste        2333 3900 3b25 3738 2928 0025 0034 3338 2d33 323f 0000 0000
 	( shield )
-	&shield       2333 3900 2a33 3932 2800 2500 372c 2d29 3028 4000 0000 0000 
+	&shield       2333 3900 2a33 3932 2800 2500 372c 2d29 3028 4000 0000 0000
 	( attack )
-	&unshielded   193b 3f00 2333 3900 3229 2928 0025 0037 2c2d 2930 2840 0000 
-	&blocking     2333 3900 2630 3327 2f29 2800 382c 2900 2538 3825 272f 4000 
-	&breaking     2333 3936 0037 2c2d 2930 2800 2636 332f 293f 0000 0000 0000 
-	&damages      2333 3900 3739 363a 2d3a 2928 0038 2c29 0026 2538 3830 2940 
-	&death        2333 3900 282d 2928 4000 4200 1e36 3d00 252b 252d 3240 0000 
+	&unshielded   193b 3f00 2333 3900 3229 2928 0025 0037 2c2d 2930 2840 0000
+	&blocking     2333 3900 2630 3327 2f29 2800 382c 2900 2538 3825 272f 4000
+	&breaking     2333 3936 0037 2c2d 2930 2800 2636 332f 293f 0000 0000 0000
+	&damages      2333 3900 3739 363a 2d3a 2928 0038 2c29 0026 2538 3830 2940
+	&death        2333 3900 282d 2928 4000 4200 1e36 3d00 252b 252d 3240 0000
 	( run )
-	&run          2333 3900 3625 3200 253b 253d 4000 0000 0000 0000 0000 0000 
-	&cannot_run   2333 3900 2725 3232 3338 0036 3932 0025 3b25 3d40 0000 0000 
+	&run          2333 3900 3625 3200 253b 253d 4000 0000 0000 0000 0000 0000
+	&cannot_run   2333 3900 2725 3232 3338 0036 3932 0025 3b25 3d40 0000 0000
 	( modes )
-	&easy         0f25 373d 0017 3328 2900 4100 1d29 3029 2738 0027 2536 2840 
-	&normal       1833 3631 2530 0041 001d 2930 2927 3800 2725 3628 4000 0000 
-	&hard         1225 3628 0017 3328 2900 4100 1d29 3029 2738 0027 2536 2840 
+	&easy         0f25 373d 0017 3328 2900 4100 1d29 3029 2738 0027 2536 2840
+	&normal       1833 3631 2530 0041 001d 2930 2927 3800 2725 3628 4000 0000
+	&hard         1225 3628 0017 3328 2900 4100 1d29 3029 2738 0027 2536 2840
 	( etc )
-	&victory      202d 2738 3336 3d00 4100 1629 253a 2900 2839 322b 2933 3240 
+	&victory      202d 2738 3336 3d00 4100 1629 253a 2900 2839 322b 2933 3240
 	&modes
 		:&easy :&normal :&hard
 
@@ -48,9 +48,9 @@
 	15 15 00 ( joker )
 
 @card-glyphs
-	00 31 32 33 34 35 36 37 
-	38 39 58 4a 00 51 00 4b 
-	00 41 00 00 00 00 00 00 
+	00 31 32 33 34 35 36 37
+	38 39 58 4a 00 51 00 4b
+	00 41 00 00 00 00 00 00
 
 @hp-ratios
 	00 01 02 03 04 06 07 08
@@ -85,16 +85,16 @@
 	&b00 5f $1
 
 @card-names
-	:cards/h01 :cards/h02 :cards/h03 :cards/h04 :cards/h05 
-	:cards/h06 :cards/h07 :cards/h08 :cards/h09 :cards/h0a 
+	:cards/h01 :cards/h02 :cards/h03 :cards/h04 :cards/h05
+	:cards/h06 :cards/h07 :cards/h08 :cards/h09 :cards/h0a
 	:cards/h0b :cards/h0c :cards/h0d
-	:cards/d01 :cards/d02 :cards/d03 :cards/d04 :cards/d05 
-	:cards/d06 :cards/d07 :cards/d08 :cards/d09 :cards/d0a 
+	:cards/d01 :cards/d02 :cards/d03 :cards/d04 :cards/d05
+	:cards/d06 :cards/d07 :cards/d08 :cards/d09 :cards/d0a
 	:cards/d0b :cards/d0c :cards/d0d
-	:cards/s01 :cards/s02 :cards/s03 :cards/s04 :cards/s05 
-	:cards/s06 :cards/s07 :cards/s08 :cards/s09 :cards/s0a 
+	:cards/s01 :cards/s02 :cards/s03 :cards/s04 :cards/s05
+	:cards/s06 :cards/s07 :cards/s08 :cards/s09 :cards/s0a
 	:cards/s0b :cards/s0c :cards/s0d
-	:cards/c01 :cards/c02 :cards/c03 :cards/c04 :cards/c05 
-	:cards/c06 :cards/c07 :cards/c08 :cards/c09 :cards/c0a 
+	:cards/c01 :cards/c02 :cards/c03 :cards/c04 :cards/c05
+	:cards/c06 :cards/c07 :cards/c08 :cards/c09 :cards/c0a
 	:cards/c0b :cards/c0c :cards/c0d
 	:cards/j01 :cards/j02 :cards/b00
