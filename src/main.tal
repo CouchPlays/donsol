@@ -288,7 +288,7 @@ BRK
 		&enabled
 
 	( run button )
-	.Mouse/state DEI #10 ! ,&no-mouse2 JCN
+	.Mouse/state DEI #02 < ,&no-mouse2 JCN
 		;run JSR2
 		&no-mouse2
 
@@ -911,4 +911,3 @@ RTN
 
 ~src/strings.tal
 ~src/assets.tal
-
