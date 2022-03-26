@@ -5,7 +5,7 @@ rm -rf bin
 mkdir bin
 
 echo "Assembling.."
-uxnasm src/main.tal bin/donsol.rom 
+uxnasm src/donsol.tal bin/donsol.rom 
 
 echo "Installing.."
 if [ -d "$HOME/roms" ] && [ -e ./bin/donsol.rom ]
