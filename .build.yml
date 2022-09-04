@@ -8,10 +8,10 @@ tasks:
     - prepare: |
         curl -fsS https://rabbits.srht.site/uxn/uxn-lin64.tar.gz | tar -zx
     - build: |
-        cd left
+        cd donsol
         ../uxn/uxnasm src/donsol.tal ../donsol.rom
     - upload: |
-        tar -czf out.tar.gz left.rom
+        tar -czf out.tar.gz donsol.rom
         acurl() {
             set +x
             curl -H "Authorization: Bearer ${OAUTH2_TOKEN}" "${@}"
