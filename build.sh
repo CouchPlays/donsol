@@ -1,30 +1,34 @@
 #!/bin/sh -e
 
-echo "Cleaning.."
+ASM="uxncli $HOME/roms/drifblim.rom"
+EMU="uxnemu"
+LIN="uxncli $HOME/roms/uxnlin.rom"
+
+SRC="src/donsol.tal"
+DST="bin/donsol.rom"
+
+CPY="$HOME/roms"
+ETC=""
+ARG=""
+
+echo ">> Cleaning"
 rm -rf bin
 mkdir bin
 
-if [ -e "$HOME/roms/uxnlin.rom" ]
+if [[ "$*" == *"--lint"* ]]
 then
-	echo "Linting.."
-	uxncli $HOME/roms/uxnlin.rom src/donsol.tal
+    echo ">> Linting $SRC"
+	$LIN $SRC $ETC
 fi
 
-echo "Assembling.."
-uxnasm src/donsol.tal bin/donsol.rom 
+echo ">> Assembling $SRC"
+$ASM $SRC $DST
 
-echo "Installing.."
-if [ -d "$HOME/roms" ] && [ -e ./bin/donsol.rom ]
+if [[ "$*" == *"--save"* ]]
 then
-  cp ./bin/donsol.rom $HOME/roms
-    echo "Installed in $HOME/roms" 
+    echo ">> Saving $DST"
+	cp $DST $CPY
 fi
 
-if [ "${1}" = '--push' ]; 
-then
-  echo "Pushing.."
-  ~/Applications/butler push bin/donsol.rom hundredrabbits/donsol:uxn
-fi
-
-echo "Running.."
-uxnemu bin/donsol.rom
+echo ">> Running $DST"
+$EMU $DST $ARG
