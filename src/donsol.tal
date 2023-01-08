@@ -30,6 +30,9 @@
 
 |0100 ( -> )
 
+	( meta )
+	;meta #06 DEO2
+
 	( theme )
 	#0f7f .System/r DEO2
 	#057f .System/g DEO2
@@ -60,6 +63,15 @@
 	;go-menu JSR2
 
 BRK
+
+@meta 00
+	( name ) "Donsol 0a
+	( details ) "A 20 "Card 20 "Game 0a
+	( author ) "By 20 "Hundred 20 "Rabbits 0a
+	( date ) "Jan 20 "8, 20 "2023 00
+	02
+		( icon ) 83 =appicon
+		( mask ) 41 1705
 
 @on-button-menu ( -> )
 
