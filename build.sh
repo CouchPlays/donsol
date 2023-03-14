@@ -10,7 +10,7 @@ DST="bin/donsol.rom"
 CPY="$HOME/roms"
 ARG=""
 
-STORE="$HOME/Applications/butler push"
+STORE="$HOME/bin/butler push"
 STOREID="hundredrabbits/donsol:uxn"
 
 echo ">> Cleaning"
