@@ -2,6 +2,10 @@
 
 |00 @System &vector $2 &pad $6 &r $2 &g $2 &b $2
 |20 @Screen &vector $2 &width $2 &height $2 &auto $1 &pad $1 &x $2 &y $2 &addr $2 &pixel $1 &sprite $1
+|30 @Audio0 &vector $2 &position $2 &output $1 &pad $3 &adsr $2 &length $2 &addr $2 &volume $1 &pitch $1
+|40 @Audio1 &vector $2 &position $2 &output $1 &pad $3 &adsr $2 &length $2 &addr $2 &volume $1 &pitch $1
+|50 @Audio2 &vector $2 &position $2 &output $1 &pad $3 &adsr $2 &length $2 &addr $2 &volume $1 &pitch $1
+|60 @Audio3 &vector $2 &position $2 &output $1 &pad $3 &adsr $2 &length $2 &addr $2 &volume $1 &pitch $1
 |80 @Controller &vector $2 &button $1 &key $1
 |90 @Mouse &vector $2 &x $2 &y $2 &state $1 &chord $1
 |a0 @File &vector $2 &success $2 &stat $2 &delete $1 &append $1 &name $2 &length $2 &read $2 &write $2
@@ -32,35 +36,12 @@
 
 	( meta )
 	;meta #06 DEO2
-
-	( theme )
-	#0f7f .System/r DEO2
-	#057f .System/g DEO2
-	#057f .System/b DEO2
-
 	( resize )
 	#0120 .Screen/width DEO2
 	#00e0 .Screen/height DEO2
-
-	( place )
-	.Screen/width DEI2 #01 SFT2
-	DUP2 #0070 SUB2 .frame/x STZ2
-		#0070 ADD2 .frame/x2 STZ2
-	.Screen/height DEI2 #01 SFT2
-	DUP2 #0048 SUB2 .frame/y STZ2
-		#0048 ADD2 .frame/y2 STZ2
-
 	( random )
-	;prng-init JSR2
-
-	( theme support )
-	;load-theme JSR2
-
-	#09 .player/hp STZ
-	#0a .player/sp STZ
-	#0b .player/xp STZ
-
-	;go-menu JSR2
+	prng-init
+	drool-init
 
 BRK
 
@@ -215,7 +196,7 @@ BRK
 		( click anywhere on the victory screen to continue )
 		.player/xp LDZ #36 EQU ,&do-run JCN
 		( or on the run button in the interface )
-		.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 #0002 NEQ2 ,&no-run-button JCN 
+		.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 #0002 NEQ2 ,&no-run-button JCN
 		.Mouse/x DEI2 .frame/x LDZ2 SUB2 #03 SFT2 #0015 SUB2 #0005 GTH2 ,&no-run-button JCN
 			&do-run
 			;run JSR2
@@ -234,6 +215,30 @@ BRK
 	( release-record ) #0000 .Mouse/state DEO .cursor/last STZ
 
 BRK
+
+@game/init ( -- )
+
+	( theme )
+	#0f7f .System/r DEO2
+	#057f .System/g DEO2
+	#057f .System/b DEO2
+
+	( theme support )
+	load-theme
+
+	( place )
+	.Screen/width DEI2 #01 SFT2
+	DUP2 #0070 SUB2 .frame/x STZ2
+		#0070 ADD2 .frame/x2 STZ2
+	.Screen/height DEI2 #01 SFT2
+	DUP2 #0048 SUB2 .frame/y STZ2
+		#0048 ADD2 .frame/y2 STZ2
+	#09 .player/hp STZ
+	#0a .player/sp STZ
+	#0b .player/xp STZ
+	;go-menu JSR2
+
+JMP2r
 
 (
 @|menu )
@@ -625,7 +630,7 @@ JMP2
 		;draw-value JSR2
 
 	&options
-	
+
 	.frame/x LDZ2 .frame/y LDZ2
 		( easy )
 		OVR2 #0028 ADD2
@@ -913,11 +918,11 @@ JMP2r
 	( seed )
 	#00 .DateTime/second DEI
 	#00 .DateTime/minute DEI #60 SFT2 EOR2
-	#00 .DateTime/hour   DEI #c0 SFT2 EOR2 ,prng/x STR2
-	#00 .DateTime/hour   DEI #04 SFT2
-	#00 .DateTime/day    DEI DUP2 ADD2 EOR2
-	#00 .DateTime/month  DEI #60 SFT2 EOR2
-		.DateTime/year  DEI2 #a0 SFT2 EOR2 ,prng/y STR2
+	#00 .DateTime/hour DEI #c0 SFT2 EOR2 ,prng/x STR2
+	#00 .DateTime/hour DEI #04 SFT2
+	#00 .DateTime/day DEI DUP2 ADD2 EOR2
+	#00 .DateTime/month DEI #60 SFT2 EOR2
+		.DateTime/year DEI2 #a0 SFT2 EOR2 ,prng/y STR2
 
 JMP2r
 
@@ -949,4 +954,5 @@ JMP2r
 JMP2r
 	&path ".theme $1
 
-~src/assets.tal
+~src/drool.tal
+

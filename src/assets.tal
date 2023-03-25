@@ -479,4 +479,12 @@ ffff ffff ffff ffff c381 0000 0000 81c3 80e0 f8fc fcf8 e080 ffff ffff ffff ffff
 	faff faf7 ea57 aad7 fdf9 fdf9 d5a9 5529
 	5fff 5fef 57ea 55eb bf9f bf9f ab95 aa94
 	ffff ffff ffff f7fb ffff ffff ff1f 0f17
+	0000 0000 0000 0000 0000 0000 0000 0000
+
+( splash )
+
+@rabbit-icn
+	[ 003c 7e7e 7e7e 3c00 ]
+@occupied $190
+@rabbits
 
