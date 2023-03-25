@@ -57,16 +57,16 @@ BRK
 @on-button-menu ( -> )
 
 	.Controller/button DEI
-	[ #01 ] NEQk NIP ,&no-a JCN
+	[ #01 ] NEQk NIP ?&no-a
 		go-game POP BRK
 		&no-a
-	[ #40 ] NEQk NIP ,&no-left JCN
-		( clamp ) .mode LDZ #01 LTH ,&no-left JCN
+	[ #40 ] NEQk NIP ?&no-left
+		( clamp ) .mode LDZ #01 LTH ?&no-left
 		.mode LDZ #01 SUB .mode STZ
 		draw-menu/options POP BRK
 		&no-left
-	[ #80 ] NEQk NIP ,&no-right JCN
-		( clamp ) .mode LDZ #01 GTH ,&no-right JCN
+	[ #80 ] NEQk NIP ?&no-right
+		( clamp ) .mode LDZ #01 GTH ?&no-right
 		.mode LDZ INC .mode STZ
 		draw-menu/options POP BRK
 		&no-right
@@ -79,24 +79,24 @@ BRK
 
 	#42 .Mouse/state DEI #00 NEQ ADD draw-cursor
 
-	.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 NIP #11 NEQ ,&skip JCN
+	.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 NIP #11 NEQ ?&skip
 		.Mouse/x DEI2 .frame/x LDZ2 SUB2 #03 SFT2 NIP
-		DUP #09 GTH ,&no-easy JCN
+		DUP #09 GTH ?&no-easy
 			#00 set-mode
-			,&resume JMP
+			!&resume
 			&no-easy
-		DUP #11 GTH ,&no-normal JCN
+		DUP #11 GTH ?&no-normal
 			#01 set-mode
-			,&resume JMP
+			!&resume
 			&no-normal
-		DUP #18 GTH ,&no-hard JCN
+		DUP #18 GTH ?&no-hard
 			#02 set-mode
-			,&resume JMP
+			!&resume
 			&no-hard
 		&resume
 		POP
 	&skip
-	.Mouse/state DEI #00 EQU ,&no-click JCN
+	.Mouse/state DEI #00 EQU ?&no-click
 		#00 .Mouse/state DEO
 		go-game
 		BRK
@@ -113,35 +113,35 @@ BRK
 @on-frame-game ( -> )
 
 	( table timer )
-	.table/timer LDZ #00 EQU ,&no-timer JCN
+	.table/timer LDZ #00 EQU ?&no-timer
 		.table/timer LDZ #01 SUB [ DUP ] .table/timer STZ
 		( auto enter )
-		,&no-timer-end JCN
+		?&no-timer-end
 			enter-room
 			&no-timer-end
-		.player/xp LDZ #36 LTH ,&no-end JCN
+		.player/xp LDZ #36 LTH ?&no-end
 			;dialogs/victory draw-dialog
 			&no-end
 		&no-timer
 
 	( tween )
 	.player/hp LDZ2
-	GTHk #00 EQU ,&no-hp-dec JCN
+	GTHk #00 EQU ?&no-hp-dec
 		INCk .player/hp-tween STZ
 		draw-status
 		&no-hp-dec
-	LTHk #00 EQU ,&no-hp-inc JCN
+	LTHk #00 EQU ?&no-hp-inc
 		DUP #01 SUB .player/hp-tween STZ
 		draw-status
 		&no-hp-inc
 	POP2
 
 	.player/sp LDZ2
-	GTHk #00 EQU ,&no-sp-dec JCN
+	GTHk #00 EQU ?&no-sp-dec
 		INCk .player/sp-tween STZ
 		draw-status
 		&no-sp-dec
-	LTHk #00 EQU ,&no-sp-inc JCN
+	LTHk #00 EQU ?&no-sp-inc
 		DUP #01 SUB .player/sp-tween STZ
 		draw-status
 		&no-sp-inc
@@ -152,26 +152,26 @@ BRK
 @on-button-game ( -> )
 
 	( timer locked )
-	.table/timer LDZ #00 EQU ,&enabled JCN
+	.table/timer LDZ #00 EQU ?&enabled
 		BRK
 		&enabled
 	( handle )
 	.Controller/button DEI
-	[ #01 ] NEQk NIP ,&no-a JCN
+	[ #01 ] NEQk NIP ?&no-a
 		.table/selection LDZ #01 select POP BRK
 		&no-a
-	[ #02 ] NEQk NIP ,&no-b JCN
+	[ #02 ] NEQk NIP ?&no-b
 		run POP BRK
 		&no-b
-	[ #08 ] NEQk NIP ,&no-sel JCN
+	[ #08 ] NEQk NIP ?&no-sel
 		load-theme
 		go-menu POP BRK
 		&no-sel
 	#04 SFT
-	[ #04 ] NEQk NIP ,&no-left JCN
+	[ #04 ] NEQk NIP ?&no-left
 		.table/selection LDZ #01 SUB #00 select POP BRK
 		&no-left
-	[ #08 ] NEQk NIP ,&no-right JCN
+	[ #08 ] NEQk NIP ?&no-right
 		.table/selection LDZ INC #00 select POP BRK
 		&no-right
 	POP
@@ -182,22 +182,22 @@ BRK
 @on-mouse-game ( -> )
 
 	( timer locked )
-	.table/timer LDZ #00 EQU ,&enabled JCN
+	.table/timer LDZ #00 EQU ?&enabled
 		BRK
 		&enabled
 
 	( run button on right-click or victory )
-	.Mouse/state DEI #02 LTH ,&no-mouse2 JCN
+	.Mouse/state DEI #02 LTH ?&no-mouse2
 		run
 		&no-mouse2
 
 	( run button clicked )
-	.Mouse/state DEI #00 EQU ,&no-run-button JCN
+	.Mouse/state DEI #00 EQU ?&no-run-button
 		( click anywhere on the victory screen to continue )
-		.player/xp LDZ #36 EQU ,&do-run JCN
+		.player/xp LDZ #36 EQU ?&do-run
 		( or on the run button in the interface )
-		.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 #0002 NEQ2 ,&no-run-button JCN
-		.Mouse/x DEI2 .frame/x LDZ2 SUB2 #03 SFT2 #0015 SUB2 #0005 GTH2 ,&no-run-button JCN
+		.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 #0002 NEQ2 ?&no-run-button
+		.Mouse/x DEI2 .frame/x LDZ2 SUB2 #03 SFT2 #0015 SUB2 #0005 GTH2 ?&no-run-button
 			&do-run
 			run
 			&no-run-button
@@ -205,7 +205,7 @@ BRK
 	( hover card )
 	.Mouse/y DEI2 .frame/y LDZ2 #0030 ADD2 SUB2 #0048 LTH2
 	.Mouse/x DEI2 .frame/x LDZ2 SUB2 #00e0 LTH2
-		#0101 NEQ2 ,&no-hover JCN
+		#0101 NEQ2 ?&no-hover
 			.Mouse/x DEI2 .frame/x LDZ2 SUB2 #0038 DIV2 NIP
 			.Mouse/state DEI #01 EQU
 				select
@@ -250,9 +250,9 @@ JMP2r
 	;on-frame-menu .Screen/vector DEO2
 	clear-screen
 	draw-menu
-	#40 ;draw-cursor ( .. )
+	#40
 
-JMP2
+!draw-cursor
 
 (
 @|core )
@@ -263,9 +263,7 @@ JMP2
 	;on-mouse-game .Mouse/vector DEO2
 	;on-frame-game .Screen/vector DEO2
 
-	;start-game ( .. )
-
-JMP2
+!start-game
 
 @start-game ( -- )
 
@@ -283,34 +281,31 @@ JMP2
 
 	clear-screen
 	;dialogs/modes .mode LDZ #00 SWP DUP2 ADD2 ADD2 LDA2 draw-dialog
-	;enter-room ( .. )
 
-JMP2
+!enter-room
 
 @set-mode ( mode -- )
 
-	DUP .mode LDZ NEQ ,&changed JCN
+	DUP .mode LDZ NEQ ?&changed
 		POP JMP2r
 		&changed
 	.mode STZ
-	;draw-menu/options ( .. )
 
-JMP2
+!draw-menu/options
 
 @enter-room ( -- )
 
 	#0400
 	&loop
-		,pull-card JSR OVR .table ADD STZ
-		INC GTHk ,&loop JCN
+		pull-card OVR .table ADD STZ
+		INC GTHk ?&loop
 	POP2
-	;redraw ( .. )
 
-JMP2
+!redraw
 
 @pull-card ( -- card )
 
-	.deck/length LDZ ,&continue JCN
+	.deck/length LDZ ?&continue
 		#36 JMP2r
 		&continue
 	( pull ) .deck/cards LDZ
@@ -321,7 +316,7 @@ JMP2
 		DUP .deck/cards ADD
 		( get card ) INCk LDZ
 		( put card ) SWP STZ
-		INC GTHk ,&loop JCN
+		INC GTHk ?&loop
 	POP2
 
 JMP2r
@@ -331,7 +326,7 @@ JMP2r
 	#3600
 	&loop
 		DUPk .deck/cards ADD STZ
-		INC GTHk ,&loop JCN
+		INC GTHk ?&loop
 	POP2
 	#36 .deck/length STZ
 
@@ -346,7 +341,7 @@ JMP2r
 			( seed ) prng ADD #36 ( mod ) DIVk MUL SUB
 			( a b ) OVR .deck/cards ADD LDZ OVR .deck/cards ADD LDZ
 			( b a ) SWP2 STH .deck/cards ADD STZ STHr .deck/cards ADD STZ
-		INC GTHk ,&a JCN
+		INC GTHk ?&a
 	POP2
 	( second shuffle )
 	#3600
@@ -355,7 +350,7 @@ JMP2r
 			( seed ) prng ADD #36 ( mod ) DIVk MUL SUB
 			( a b ) OVR .deck/cards ADD LDZ OVR .deck/cards ADD LDZ
 			( b a ) SWP2 STH .deck/cards ADD STZ STHr .deck/cards ADD STZ
-		INC GTHk ,&b JCN
+		INC GTHk ?&b
 	POP2
 
 JMP2r
@@ -369,38 +364,38 @@ JMP2r
 
 @pick-card ( id -- )
 
-	DUP #36 LTH ,&not-flipped JCN
+	DUP #36 LTH ?&not-flipped
 		POP JMP2r
 		&not-flipped
 	( set xp )
 	.player/xp LDZ INC
 		DUP .player/xp STZ
-		.score LDZ [ GTHk #01 JCN SWP POP ] .score STZ
+		.score LDZ GTHk #01 JCN SWP POP .score STZ
 	#00 OVR ;card-types ADD2 LDA
 	( route card type )
-	DUP #00 EQU ;pick-potion JCN2
-	DUP #01 EQU ;pick-shield JCN2
-	DUP ;pick-enemy JCN2
+	DUP #00 EQU ?pick-potion
+	DUP #01 EQU ?pick-shield
+	DUP ?pick-enemy
 
 JMP2r
 
 @pick-potion ( card type -- )
 
 	POP
-	.player/sick LDZ #01 NEQ ,&no-sick JCN
+	.player/sick LDZ #01 NEQ ?&no-sick
 		;dialogs/sickness draw-dialog
 		POP JMP2r
 		&no-sick
-	.player/hp LDZ #15 NEQ ,&no-waste JCN
+	.player/hp LDZ #15 NEQ ?&no-waste
 		;dialogs/waste draw-dialog
 		POP JMP2r
 		&no-waste
 	( get ) #00 SWP ;card-values ADD2 LDA .player/hp LDZ ADD
-	( set ) #15 [ LTHk #01 JCN SWP POP ] .player/hp STZ
+	( set ) #15 LTHk #01 JCN SWP POP .player/hp STZ
 	( set sick ) #01 .player/sick STZ
-	;dialogs/potion ;draw-dialog ( .. )
+	;dialogs/potion 
 
-JMP2
+!draw-dialog 
 
 @pick-shield ( card type -- )
 
@@ -409,54 +404,52 @@ JMP2
 	( set ) .player/sp STZ
 	( set max durability ) #16 .player/dp STZ
 	( set sick ) #00 .player/sick STZ
-	;dialogs/shield ;draw-dialog ( .. )
+	;dialogs/shield 
 
-JMP2
+!draw-dialog
 
 @pick-enemy ( card type -- )
 
 	POP
 	( set sick ) #00 .player/sick STZ
 	( get ) #00 SWP ;card-values ADD2 LDA
-	.player/sp LDZ ,&shielding JCN
+	.player/sp LDZ ?&shielding
 
 	&unshielded
 		( damages ) take-damages
-		( test death ) .player/hp LDZ #00 EQU ;&death JCN2
-		;dialogs/unshielded ;draw-dialog JMP2
+		( test death ) .player/hp LDZ #00 EQU ?&death
+		;dialogs/unshielded !draw-dialog
 
 	&shielding ( value -- )
-		( test breaking ) INCk .player/dp LDZ GTH ,&breaking JCN
-		( test blocking ) DUP .player/sp LDZ LTH ,&blocking JCN
+		( test breaking ) INCk .player/dp LDZ GTH ?&breaking
+		( test blocking ) DUP .player/sp LDZ LTH ?&blocking
 		( durability ) DUP .player/dp STZ
 		( damages ) .player/sp LDZ SUB take-damages
-		( test death ) .player/hp LDZ #00 EQU ,&death JCN
-		;dialogs/damages ;draw-dialog JMP2
+		( test death ) .player/hp LDZ #00 EQU ?&death
+		;dialogs/damages !draw-dialog
 
 	&breaking ( value -- )
 		( break shield ) #00 DUP .player/sp STZ .player/dp STZ
 		( damages ) take-damages
-		( test death ) .player/hp LDZ #00 EQU ,&death JCN
-		;dialogs/breaking ;draw-dialog JMP2
+		( test death ) .player/hp LDZ #00 EQU ?&death
+		;dialogs/breaking !draw-dialog
 
 	&blocking ( value -- )
 		( durability ) .player/dp STZ
-		;dialogs/blocking ;draw-dialog JMP2
+		;dialogs/blocking !draw-dialog
 
 	&death ( -- )
-		;dialogs/death ;draw-dialog ( .. )
-
-JMP2
+		;dialogs/death !draw-dialog
 
 @take-damages ( mod -- )
 
 	( negative )
-	DUP #80 LTH ,&no-neg JCN
+	DUP #80 LTH ?&no-neg
 		POP
 		JMP2r
 		&no-neg
 	( killing )
-	DUP .player/hp LDZ LTH ,&no-kill JCN
+	DUP .player/hp LDZ LTH ?&no-kill
 		POP #00 .player/hp STZ
 		JMP2r
 		&no-kill
@@ -466,21 +459,21 @@ JMP2r
 
 @select ( id state -- )
 
-	.player/hp LDZ #00 GTH ,&alive JCN
+	.player/hp LDZ #00 GTH ?&alive
 		POP2 JMP2r
 		&alive
 
 	SWP
 	( skip changed if has state )
-	OVR ,&state JCN
+	OVR ?&state
 	( check changed )
-	DUP .table/selection LDZ NEQ ,&changed JCN
+	DUP .table/selection LDZ NEQ ?&changed
 		POP2 JMP2r
 		&changed
 	&state
 	clear-selection
 
-	OVR #00 EQU ,&no-use JCN
+	OVR #00 EQU ?&no-use
 		DUP .table ADD LDZ pick-card
 		DUP flip-card
 		draw-status
@@ -495,7 +488,7 @@ JMP2r
 @flip-card ( table -- )
 
 	( already flipped )
-	DUP .table ADD LDZ #36 NEQ ,&continue JCN
+	DUP .table ADD LDZ #36 NEQ ?&continue
 		POP JMP2r
 		&continue
 
@@ -503,8 +496,8 @@ JMP2r
 	draw-table
 
 	( start room timer )
-	.player/hp LDZ #00 EQU ,&no-timer JCN
-	count-table #04 NEQ ,&no-timer JCN
+	.player/hp LDZ #00 EQU ?&no-timer
+	count-table #04 NEQ ?&no-timer
 		#30 .table/timer STZ
 		#00 .player/ran STZ
 		&no-timer
@@ -516,10 +509,10 @@ JMP2r
 	( create counter ) LITr 00
 	#0400
 	&count
-		DUP .table ADD LDZ #36 NEQ ,&continue JCN
+		DUP .table ADD LDZ #36 NEQ ?&continue
 			INCr
 			&continue
-		INC GTHk ,&count JCN
+		INC GTHk ?&count
 	POP2
 	STHr
 
@@ -530,11 +523,11 @@ JMP2r
 	( create counter ) LITr 00
 	#0400
 	&count
-		DUP .table ADD LDZ #36 EQU ,&continue JCN
-		DUP .table ADD LDZ #00 SWP ;card-types ADD2 LDA #02 LTH ,&continue JCN
+		DUP .table ADD LDZ #36 EQU ?&continue
+		DUP .table ADD LDZ #00 SWP ;card-types ADD2 LDA #02 LTH ?&continue
 			INCr
 			&continue
-		INC GTHk ,&count JCN
+		INC GTHk ?&count
 	POP2
 	STHr
 
@@ -543,24 +536,24 @@ JMP2r
 @can-run ( -- flag )
 
 	( can always run in first room )
-	.deck/length LDZ count-table #3200 NEQ2 ,&started JCN
+	.deck/length LDZ count-table #3200 NEQ2 ?&started
 		#01 JMP2r
 		&started
 
 	.mode LDZ
 	( When all monsters in the room have been dealt with,
 		or when the player has not escaped the previous room. )
-	[ #00 NEQk NIP ] ,&no-easy JCN
+	[ #00 NEQk NIP ] ?&no-easy
 		count-monsters #00 EQU
 		.player/ran LDZ #00 EQU
 			[ #0000 NEQ2 ] NIP JMP2r
 		&no-easy
 	( When the player has not escaped the previous room. )
-	[ #01 NEQk NIP ] ,&no-normal JCN
+	[ #01 NEQk NIP ] ?&no-normal
 		.player/ran LDZ #00 EQU NIP JMP2r
 		&no-normal
 	( When all monsters in the room have been dealt )
-	[ #02 NEQk NIP ] ,&no-hard JCN
+	[ #02 NEQk NIP ] ?&no-hard
 		count-monsters #00 EQU NIP JMP2r
 		&no-hard
 	POP
@@ -570,34 +563,34 @@ JMP2r
 @run ( -- )
 
 	( in lobby )
-	.deck/length LDZ count-table #3200 NEQ2 ,&started JCN
-		;start-game JMP2
+	.deck/length LDZ count-table #3200 NEQ2 ?&started
+		!start-game
 		&started
 	( when dead )
-	.player/hp LDZ #00 GTH ,&alive JCN
-		;start-game JMP2
+	.player/hp LDZ #00 GTH ?&alive
+		!start-game
 		&alive
 	( when finished )
-	.player/xp LDZ #36 LTH ,&incomplete JCN
-		;start-game JMP2
+	.player/xp LDZ #36 LTH ?&incomplete
+		!start-game
 		&incomplete
 	( cannot run )
-	can-run ,&continue JCN
-		;dialogs/cannot_run ;draw-dialog JMP2
+	can-run ?&continue
+		;dialogs/cannot_run !draw-dialog
 		&continue
 	( return cards )
 	#0400
 	&count
-		DUP .table ADD LDZ #36 EQU ,&skip JCN
+		DUP .table ADD LDZ #36 EQU ?&skip
 		DUP .table ADD LDZ return-card
 		&skip
-		INC GTHk ,&count JCN
+		INC GTHk ?&count
 	POP2
 	#01 .player/ran STZ
 	enter-room
-	;dialogs/run ;draw-dialog ( .. )
+	;dialogs/run 
 
-JMP2
+!draw-dialog
 
 (
 @|drawing )
@@ -607,9 +600,8 @@ JMP2
 	draw-status
 	clear-selection
 	#01 draw-selection
-	;draw-table ( .. )
 
-JMP2
+!draw-table 
 
 @draw-menu ( -- )
 
@@ -620,7 +612,7 @@ JMP2
 		( y ) DUP2 #35 SFT2 .frame/y LDZ2 ADD2 #0040 SUB2 .Screen/y DEO2
 		( addr ) DUP2 ;splash-table ADD2 LDA #40 SUB #00 SWP #40 SFT2 ;spritesheet ADD2 .Screen/addr DEO2
 		( draw ) #81 .Screen/sprite DEO
-		INC2 GTH2k ,&loop JCN
+		INC2 GTH2k ?&loop
 	POP2 POP2
 
 	( draw score )
@@ -668,7 +660,7 @@ JMP2r
 		( get offset ) #00 OVR STH2kr ADD2 LDA
 		( get char ) #00 SWP #30 SFT2 ;font ADD2 .Screen/addr DEO2
 		#02 .Screen/sprite DEO
-		INC GTHk ,&loop JCN
+		INC GTHk ?&loop
 	POP2
 	( auto none ) #00 .Screen/auto DEO
 	POP2r
@@ -682,8 +674,8 @@ JMP2r
 		STHk
 		STHkr #00 SWP #0038 MUL2 .frame/x LDZ2 ADD2
 		#0030 .frame/y LDZ2 ADD2
-		STHr .table ADD LDZ ,draw-card JSR
-		INC GTHk ,&loop JCN
+		STHr .table ADD LDZ draw-card
+		INC GTHk ?&loop
 	POP2
 
 JMP2r
@@ -702,11 +694,11 @@ JMP2r
 		( get offset ) #00 OVR STH2kr ADD2 LDA
 		( get tile ) #40 SUB #00 SWP #40 SFT2 ;spritesheet ADD2 .Screen/addr DEO2
 		( draw ) #81 .Screen/sprite DEO
-		DUP #06 ( mod ) DIVk MUL SUB #05 NEQ ,&no-edge JCN
+		DUP #06 ( mod ) DIVk MUL SUB #05 NEQ ?&no-edge
 			.Screen/x DEI2k #0030 SUB2 ROT DEO2
 			.Screen/y DEI2k #0008 ADD2 ROT DEO2
 			&no-edge
-		INC GTHk ,&loop JCN
+		INC GTHk ?&loop
 	POP2
 	( auto none ) #00 .Screen/auto DEO
 	POP2r
@@ -723,7 +715,7 @@ JMP2r
 	#1b00
 	&name-loop
 		#01 .Screen/sprite DEO
-		INC GTHk ,&name-loop JCN
+		INC GTHk ?&name-loop
 	POP2
 	( auto none ) #00 .Screen/auto DEO
 
@@ -735,7 +727,7 @@ JMP2r
 		STHk
 		.frame/x LDZ2 #0014 ADD2 [ STHr #00 SWP #0038 MUL2 ADD2 ] .Screen/x DEO2
 		#01 .Screen/sprite DEO
-		INC GTHk ,&cursors-loop JCN
+		INC GTHk ?&cursors-loop
 	POP2
 
 JMP2r
@@ -768,7 +760,7 @@ JMP2r
 	( sick )
 	.frame/x LDZ2 #0010 ADD2 .Screen/x DEO2
 	.frame/y LDZ2 #0010 ADD2 .Screen/y DEO2
-	;star-icn ;blank-icn .player/sick LDZ [ #01 JCN SWP2 POP2 ] .Screen/addr DEO2
+	;star-icn ;blank-icn .player/sick LDZ #01 JCN SWP2 POP2 .Screen/addr DEO2
 	#03 .Screen/sprite DEO
 
 	( SP )
@@ -799,9 +791,9 @@ JMP2r
 
 	.frame/x LDZ2 #00b8 ADD2
 	.frame/y LDZ2 #0010 ADD2
-	;run-txt STHr #03 MUL ;draw-label ( .. )
+	;run-txt STHr #03 MUL 
 
-JMP2
+!draw-label
 
 @draw-ui-progress ( x* y* value color -- )
 
@@ -812,7 +804,7 @@ JMP2
 	#0600
 	&bg
 		( draw ) #02 .Screen/sprite DEO
-		INC GTHk ,&bg JCN
+		INC GTHk ?&bg
 	POP2
 	( auto none ) #00 .Screen/auto DEO
 	( foreground )
@@ -822,7 +814,7 @@ JMP2
 	&fg
 		( draw ) STHkr .Screen/sprite DEO
 		( incr ) .Screen/x DEI2 INC2 .Screen/x DEO2
-		INC GTHk ,&fg JCN
+		INC GTHk ?&fg
 	POP2
 
 	POPr
@@ -854,9 +846,9 @@ JMP2r
 	SWP2 .Screen/x DEO2
 	( auto x ) #01 .Screen/auto DEO
 	&loop
-		LDAk ,get-char JSR .Screen/addr DEO2
+		LDAk get-char .Screen/addr DEO2
 		STHkr .Screen/sprite DEO
-		INC2 LDAk ,&loop JCN
+		INC2 LDAk ?&loop
 	POP2
 	POPr
 	( auto none ) #00 .Screen/auto DEO
@@ -865,16 +857,16 @@ JMP2r
 
 @get-char ( char -- addr* )
 
-	DUP #40 GTH OVR #5b LTH #0101 NEQ2 ,&no-uc JCN
+	DUP #40 GTH OVR #5b LTH #0101 NEQ2 ?&no-uc
 		#41 SUB #00 SWP #30 SFT2 ;letters-uc-icns ADD2 JMP2r
 		&no-uc
-	DUP #60 GTH OVR #7b LTH #0101 NEQ2 ,&no-lc JCN
+	DUP #60 GTH OVR #7b LTH #0101 NEQ2 ?&no-lc
 		#61 SUB #00 SWP #30 SFT2 ;letters-lc-icns ADD2 JMP2r
 		&no-lc
-	DUP #2f GTH OVR #3a LTH #0101 NEQ2 ,&no-num JCN
+	DUP #2f GTH OVR #3a LTH #0101 NEQ2 ?&no-num
 		#30 SUB #00 SWP #30 SFT2 ;numbers-icns ADD2 JMP2r
 		&no-num
-	DUP #5f NEQ OVR #00 NEQ #0000 EQU2 ,&no-space JCN
+	DUP #5f NEQ OVR #00 NEQ #0000 EQU2 ?&no-space
 		POP ;blank-icn JMP2r
 		&no-space
 	POP ;star-icn
@@ -904,9 +896,9 @@ JMP2r
 		&x
 			#00 OVR #30 SFT2 .Screen/x DEO2
 			#00 .Screen/sprite DEO
-			INC GTHk ,&x JCN
+			INC GTHk ?&x
 		POP2
-		INC GTHk ,&y JCN
+		INC GTHk ?&y
 	POP2
 
 JMP2r
