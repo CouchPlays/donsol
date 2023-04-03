@@ -40,7 +40,6 @@
 	#0120 .Screen/width DEO2
 	#00e0 .Screen/height DEO2
 	( random )
-	prng-init
 	drool-init
 
 BRK
@@ -276,6 +275,7 @@ JMP2r
 	#00 .player/sick STZ
 
 	( start deck )
+	prng-init
 	init-deck
 	shuffle-deck
 

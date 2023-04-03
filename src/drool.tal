@@ -4,9 +4,22 @@
 	based on artwork by Hundred Rabbits
 )
 
+(
+@|vectors )
+
+@on-control-drool ( -> )
+
+	game/init
+
+BRK
+
+(
+@|drool )
+
 @drool-init ( -- )
 
 	prng-init
+	;on-control-drool .Controller/vector DEO2
 
 	( setup synth )
 	#1014 .Audio0/adsr DEO2
@@ -26,7 +39,7 @@
 	POP2r
 
 	init-occupancy
-	#00 ;precalculate/f STA
+	#00 ;precalculate-vector/f STA
 	;precalculate-vector .Screen/vector DEO2
 
 JMP2r
@@ -53,12 +66,6 @@ JMP2r
 
 @precalculate-vector ( -> )
 
-	precalculate
-
-BRK
-
-@precalculate ( -- )
-
 	;rabbits #00c8 OVR ,&f LDR MUL2 ADD2 ( first rabbit address )
 	DUP2 #00c8 ADD2 SWP2
 
@@ -68,7 +75,7 @@ BRK
 	POP2 POP2
 
 	[ LIT &f $1 ] INCk ,&f STR
-		#05 EQU [ JMP JMP2r ]
+		#05 EQU [ JMP BRK ]
 
 	( init display )
 	.Screen/width DEI2 #01 SFT2 #0050 SUB2 ;display-rabbit/xoffset STA2
@@ -76,7 +83,7 @@ BRK
 	;rabbit-icn .Screen/addr DEO2
 	;display .Screen/vector DEO2
 
-JMP2r
+BRK
 
 @set-occupied ( x y value -- )
 
@@ -192,7 +199,7 @@ JMP2r
 	POP
 	#00 SWP DUP2 ADD2 ;rabbits ADD2 #00c8 #00 STHr MUL2 ADD2
 	LDA2 STH2k
-	,&draw JMP
+	!&draw
 
 @display ( -> )
 
