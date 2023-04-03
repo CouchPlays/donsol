@@ -48,7 +48,7 @@ BRK
 	( name ) "Donsol 0a
 	( details ) "A 20 "Card 20 "Game 0a
 	( author ) "By 20 "Hundred 20 "Rabbits 0a
-	( date ) "Jan 20 "8, 20 "2023 00
+	( date ) "Apr 20 "2, 20 "2023 00
 	02
 		( icon ) 83 =appicon
 		( mask ) 41 1705
@@ -235,9 +235,8 @@ BRK
 	#09 .player/hp STZ
 	#0a .player/sp STZ
 	#0b .player/xp STZ
-	go-menu
 
-JMP2r
+!go-menu
 
 (
 @|menu )
@@ -262,7 +261,7 @@ JMP2r
 	;on-mouse-game .Mouse/vector DEO2
 	;on-frame-game .Screen/vector DEO2
 
-!start-game
+( >> )
 
 @start-game ( -- )
 
@@ -459,7 +458,7 @@ JMP2r
 
 @select ( id state -- )
 
-	.player/hp LDZ #00 GTH ?&alive
+	.player/hp LDZ ?&alive
 		POP2 JMP2r
 		&alive
 
@@ -567,7 +566,7 @@ JMP2r
 		!start-game
 		&started
 	( when dead )
-	.player/hp LDZ #00 GTH ?&alive
+	.player/hp LDZ ?&alive
 		!start-game
 		&alive
 	( when finished )

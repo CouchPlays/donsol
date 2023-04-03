@@ -176,8 +176,8 @@ JMP2r
 	#00 SWP DUP2 ADD2 ;rabbits ADD2 #00c8 #00 STHr MUL2 ADD2 ( color from-addr* )
 	LDA2k STH2 #00c8 ADD2 LDA2
 	&draw ( color to-x to-y / from-x from-y )
-	STHr ,&mix JSR LIT2 &yoffset $2 ADD2 .Screen/y DEO2
-	STHr ,&mix JSR LIT2 &xoffset $2 ADD2 .Screen/x DEO2
+	STHr display-rabbit/mix LIT2 &yoffset $2 ADD2 .Screen/y DEO2
+	STHr display-rabbit/mix LIT2 &xoffset $2 ADD2 .Screen/x DEO2
 	.Screen/sprite DEO
 
 JMP2r
@@ -191,7 +191,7 @@ JMP2r
 
 	&finish ( color n counter n )
 	POP
-	LITr ff ,&static JMP
+	LITr ff !&static
 	&start ( color n counter )
 	LITr 04
 	&static ( color n counter / frame )
