@@ -826,6 +826,7 @@ JMP2r
 	( clear last cursor )
 	.cursor/x LDZ2 .Screen/x DEO2
 	.cursor/y LDZ2 .Screen/y DEO2
+	;fill-icn .Screen/addr DEO2
 	#40 .Screen/sprite DEO
 
 	( record mouse positions )
@@ -888,17 +889,8 @@ JMP2r
 
 @clear-screen ( -- )
 
-	.Screen/height DEI2 #03 SFT2 NIP #00
-	&y
-		#00 OVR #30 SFT2 .Screen/y DEO2
-		.Screen/width DEI2 #03 SFT2 NIP #00
-		&x
-			#00 OVR #30 SFT2 .Screen/x DEO2
-			#00 .Screen/sprite DEO
-			INC GTHk ?&x
-		POP2
-		INC GTHk ?&y
-	POP2
+	#0000 DUP2 .Screen/x DEO2 .Screen/y DEO2
+	#80 .Screen/pixel DEO
 
 JMP2r
 

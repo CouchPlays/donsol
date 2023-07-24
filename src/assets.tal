@@ -98,6 +98,8 @@
 	=cards/c0b =cards/c0c =cards/c0d
 	=cards/j01 =cards/j02 =cards/b00
 
+@fill-icn
+	ffff ffff ffff ffff
 @pointer-icn
 	80c0 e0f0 f8e0 1000
 @cursor-hor-icn
