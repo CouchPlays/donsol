@@ -48,7 +48,7 @@ BRK
 	( name ) "Donsol 0a
 	( details ) "A 20 "Card 20 "Game 0a
 	( author ) "By 20 "Hundred 20 "Rabbits 0a
-	( date ) "Apr 20 "2, 20 "2023 00
+	( date ) "18 20 "Dec 20 "2023 00
 	02
 		( icon ) 83 =appicon
 		( mask ) 41 1705
@@ -60,7 +60,7 @@ BRK
 		go-game POP BRK
 		&no-a
 	[ #40 ] NEQk NIP ?&no-left
-		( clamp ) .mode LDZ #01 LTH ?&no-left
+		( clamp ) .mode LDZ #00 EQU ?&no-left
 		.mode LDZ #01 SUB .mode STZ
 		draw-menu/options POP BRK
 		&no-left
@@ -392,9 +392,9 @@ JMP2r
 	( get ) #00 SWP ;card-values ADD2 LDA .player/hp LDZ ADD
 	( set ) #15 LTHk #01 JCN SWP POP .player/hp STZ
 	( set sick ) #01 .player/sick STZ
-	;dialogs/potion 
+	;dialogs/potion
 
-!draw-dialog 
+!draw-dialog
 
 @pick-shield ( card type -- )
 
@@ -403,7 +403,7 @@ JMP2r
 	( set ) .player/sp STZ
 	( set max durability ) #16 .player/dp STZ
 	( set sick ) #00 .player/sick STZ
-	;dialogs/shield 
+	;dialogs/shield
 
 !draw-dialog
 
@@ -587,7 +587,7 @@ JMP2r
 	POP2
 	#01 .player/ran STZ
 	enter-room
-	;dialogs/run 
+	;dialogs/run
 
 !draw-dialog
 
@@ -600,7 +600,7 @@ JMP2r
 	clear-selection
 	#01 draw-selection
 
-!draw-table 
+!draw-table
 
 @draw-menu ( -- )
 
@@ -790,7 +790,7 @@ JMP2r
 
 	.frame/x LDZ2 #00b8 ADD2
 	.frame/y LDZ2 #0010 ADD2
-	;run-txt STHr #03 MUL 
+	;run-txt STHr #03 MUL
 
 !draw-label
 
