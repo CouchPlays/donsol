@@ -20,6 +20,7 @@ BRK
 
 	prng-init
 	;on-control-drool .Controller/vector DEO2
+	#00 .Screen/auto DEO
 
 	( setup synth )
 	#1014 .Audio0/adsr DEO2
