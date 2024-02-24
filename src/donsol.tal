@@ -48,7 +48,7 @@ BRK
 	( name ) "Donsol 0a
 	( details ) "A 20 "Card 20 "Game 0a
 	( author ) "By 20 "Hundred 20 "Rabbits 0a
-	( date ) "23 20 "Feb 20 "2024 00
+	( date ) "24 20 "Feb 20 "2024 00
 	02
 		( icon ) 83 =appicon
 		( mask ) 41 1705
