@@ -285,9 +285,9 @@ BRK
 
 @<set-mode> ( mode -- )
 
-	DUP .mode LDZ NEQ ?&changed
+	DUP .mode LDZ NEQ ?{
 		POP JMP2r
-		&changed
+		}
 	.mode STZ
 
 !<draw-menu>/options
@@ -295,27 +295,27 @@ BRK
 @enter-room ( -- )
 
 	#0400
-	&loop
+	&>loop ( -- )
 		pull-card OVR .table ADD STZ
-		INC GTHk ?&loop
+		INC GTHk ?&>loop
 	POP2
 
 !<redraw>
 
 @pull-card ( -- card )
 
-	.deck/length LDZ ?&continue
+	.deck/length LDZ ?{
 		#36 JMP2r
-		&continue
+		}
 	( pull ) .deck/cards LDZ
 	( decr ) .deck/length LDZ #01 SUB .deck/length STZ
 	( | shift left )
 	#3600
-	&loop
+	&>loop ( -- )
 		DUP .deck/cards ADD
 		( get card ) INCk LDZ
 		( put card ) SWP STZ
-		INC GTHk ?&loop
+		INC GTHk ?&>loop
 	POP2
 
 JMP2r
@@ -323,9 +323,9 @@ JMP2r
 @init-deck ( -- )
 
 	#3600
-	&loop
+	&>loop ( -- )
 		DUPk .deck/cards ADD STZ
-		INC GTHk ?&loop
+		INC GTHk ?&>loop
 	POP2
 	[ LIT2 36 -deck/length ] STZ
 
@@ -460,18 +460,18 @@ JMP2r
 
 @<select> ( id state -- )
 
-	.player/hp LDZ ?&alive
+	.player/hp LDZ ?{
 		POP2 JMP2r
-		&alive
+		}
 
 	SWP
 	( | skip changed if has state )
-	OVR ?&state
+	OVR ?{
 	( | check changed )
-	DUP .table/selection LDZ NEQ ?&changed
+	DUP .table/selection LDZ NEQ ?{
 		POP2 JMP2r
-		&changed
-	&state
+		}
+}
 	<clear-selection>
 
 	OVR #00 EQU ?{
@@ -489,9 +489,9 @@ JMP2r
 @<flip-card> ( table -- )
 
 	( | already flipped )
-	DUP .table ADD LDZ #36 NEQ ?&continue
+	DUP .table ADD LDZ #36 NEQ ?{
 		POP JMP2r
-		&continue
+		}
 
 	#36 SWP .table ADD STZ
 	<draw-table>
@@ -509,11 +509,11 @@ JMP2r
 
 	( create counter ) LITr 00
 	#0400
-	&count
-		DUP .table ADD LDZ #36 NEQ ?&continue
+	&>loop ( -- )
+		DUP .table ADD LDZ #36 NEQ ?{
 			INCr
-			&continue
-		INC GTHk ?&count
+			}
+		INC GTHk ?&>loop
 	POP2
 	STHr
 
@@ -523,12 +523,12 @@ JMP2r
 
 	( create counter ) [ LITr 00 ]
 	#0400
-	&count
-		DUP .table ADD LDZ #36 EQU ?&continue
-		DUP .table ADD LDZ #00 SWP ;card-types ADD2 LDA #02 LTH ?&continue
+	&>loop ( -- )
+		DUP .table ADD LDZ #36 EQU ?{
+		DUP .table ADD LDZ #00 SWP ;card-types ADD2 LDA #02 LTH ?{
 			INCr
-			&continue
-		INC GTHk ?&count
+			} }
+		INC GTHk ?&>loop
 	POP2
 	STHr
 
@@ -576,16 +576,16 @@ JMP2r
 		!start-game
 		&incomplete
 	( | cannot run )
-	can-run ?&continue
+	can-run ?{
 		;dialogs/cannot_run !<draw-dialog>
-		&continue
+		}
 	( | return cards )
 	#0400
-	&count
+	&>loop ( -- )
 		DUP .table ADD LDZ #36 EQU ?&skip
 		DUP .table ADD LDZ <return-card>
 		&skip
-		INC GTHk ?&count
+		INC GTHk ?&>loop
 	POP2
 	[ LIT2 01 -player/ran ] STZ
 	enter-room
@@ -608,12 +608,12 @@ JMP2r
 
 	( | draw castle )
 	#0320 #0000
-	&loop
+	&>loop ( -- )
 		( x ) DUP2 #0020 ( mod ) DIV2k MUL2 SUB2 #30 SFT2 .frame/x LDZ2 ADD2 #0010 SUB2 .Screen/x DEO2
 		( y ) DUP2 #35 SFT2 .frame/y LDZ2 ADD2 #0040 SUB2 .Screen/y DEO2
 		( addr ) DUP2 ;splash-table ADD2 LDA #40 SUB #00 SWP #40 SFT2 ;spritesheet ADD2 .Screen/addr DEO2
 		( draw ) [ LIT2 81 -Screen/sprite ] DEO
-		INC2 GTH2k ?&loop
+		INC2 GTH2k ?&>loop
 	POP2 POP2
 
 	( | draw score )
@@ -657,11 +657,11 @@ JMP2r
 	.frame/y LDZ2 #0088 ADD2 .Screen/y DEO2
 	( auto x ) [ LIT2 01 -Screen/auto ] DEO
 	#1800
-	&loop
+	&>loop ( -- )
 		( get offset ) #00 OVR STH2kr ADD2 LDA
 		( get char ) #00 SWP #30 SFT2 ;font ADD2 .Screen/addr DEO2
 		[ LIT2 02 -Screen/sprite ] DEO
-		INC GTHk ?&loop
+		INC GTHk ?&>loop
 	POP2
 	( auto none ) [ LIT2 00 -Screen/auto ] DEO
 	POP2r
@@ -671,12 +671,12 @@ JMP2r
 @<draw-table> ( -- )
 
 	#0400
-	&loop
+	&>loop ( -- )
 		STHk
 		STHkr #00 SWP #0038 MUL2 .frame/x LDZ2 ADD2
 		#0030 .frame/y LDZ2 ADD2
 		STHr .table ADD LDZ <draw-card>
-		INC GTHk ?&loop
+		INC GTHk ?&>loop
 	POP2
 
 JMP2r
@@ -691,7 +691,7 @@ JMP2r
 	#00 SWP #0036 MUL2 ;graphics ADD2 STH2
 	( auto x ) [ LIT2 01 -Screen/auto ] DEO
 	#3600
-	&loop
+	&>loop ( -- )
 		( get offset ) #00 OVR STH2kr ADD2 LDA
 		( get tile ) #40 SUB #00 SWP #40 SFT2 ;spritesheet ADD2 .Screen/addr DEO2
 		( draw ) [ LIT2 81 -Screen/sprite ] DEO
@@ -699,7 +699,7 @@ JMP2r
 			.Screen/x DEI2k #0030 SUB2 ROT DEO2
 			.Screen/y DEI2k #0008 ADD2 ROT DEO2
 			}
-		INC GTHk ?&loop
+		INC GTHk ?&>loop
 	POP2
 	( auto none ) [ LIT2 00 -Screen/auto ] DEO
 	POP2r
@@ -714,9 +714,9 @@ JMP2r
 	;blank-icn .Screen/addr DEO2
 	( auto x ) [ LIT2 01 -Screen/auto ] DEO
 	#1b00
-	&name-loop
+	&>name-loop ( -- )
 		[ LIT2 01 -Screen/sprite ] DEO
-		INC GTHk ?&name-loop
+		INC GTHk ?&>name-loop
 	POP2
 	( auto none ) [ LIT2 00 -Screen/auto ] DEO
 
@@ -724,11 +724,11 @@ JMP2r
 	.frame/y LDZ2 #007c ADD2 .Screen/y DEO2
 	;blank-icn .Screen/addr DEO2
 	#0400
-	&cursors-loop
+	&>cursors-loop ( -- )
 		STHk
 		.frame/x LDZ2 #0014 ADD2 [ STHr #00 SWP #0038 MUL2 ADD2 ] .Screen/x DEO2
 		[ LIT2 01 -Screen/sprite ] DEO
-		INC GTHk ?&cursors-loop
+		INC GTHk ?&>cursors-loop
 	POP2
 
 JMP2r
@@ -847,10 +847,10 @@ JMP2r
 	SWP2 .Screen/y DEO2
 	SWP2 .Screen/x DEO2
 	( auto x ) [ LIT2 01 -Screen/auto ] DEO
-	&loop
+	&>loop ( -- )
 		LDAk get-char .Screen/addr DEO2
 		[ LIT2 &color $1 -Screen/sprite ] DEO
-		INC2 LDAk ?&loop
+		INC2 LDAk ?&>loop
 	POP2
 
 	( auto none ) [ LIT2 00 -Screen/auto ] DEO
