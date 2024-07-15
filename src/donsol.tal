@@ -62,34 +62,34 @@ BRK
 	[ #40 ] NEQk NIP ?{
 		( clamp ) .mode LDZ #00 EQU ?{
 		.mode LDZ #01 SUB .mode STZ
-		draw-menu/options POP BRK
+		<draw-menu>/options POP BRK
 		} }
 	[ #80 ] NEQk NIP ?{
 		( clamp ) .mode LDZ #01 GTH ?{
 		.mode LDZ INC .mode STZ
-		draw-menu/options POP BRK
+		<draw-menu>/options POP BRK
 		} }
 	POP
-	#40 draw-cursor
+	#40 <draw-cursor>
 
 BRK
 
 @on-mouse-menu ( -> )
 
-	[ LIT2 00 -Mouse/state ] DEI NEQ #42 ADD draw-cursor
+	[ LIT2 00 -Mouse/state ] DEI NEQ #42 ADD <draw-cursor>
 
 	.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 NIP #11 NEQ ?&skip
 		.Mouse/x DEI2 .frame/x LDZ2 SUB2 #03 SFT2 NIP
 		DUP #09 GTH ?{
-			#00 set-mode
+			#00 <set-mode>
 			!&resume
 			}
 		DUP #11 GTH ?{
-			#01 set-mode
+			#01 <set-mode>
 			!&resume
 			}
 		DUP #18 GTH ?{
-			#02 set-mode
+			#02 <set-mode>
 			!&resume
 			}
 		&resume
@@ -119,7 +119,7 @@ BRK
 			enter-room
 			}
 		.player/xp LDZ #36 LTH ?{
-			;dialogs/victory draw-dialog
+			;dialogs/victory <draw-dialog>
 			}
 		}
 
@@ -127,22 +127,22 @@ BRK
 	.player/hp LDZ2
 	GTHk #00 EQU ?{
 		INCk .player/hp-tween STZ
-		draw-status
+		<draw-status>
 		}
 	LTHk #00 EQU ?{
 		DUP #01 SUB .player/hp-tween STZ
-		draw-status
+		<draw-status>
 		}
 	POP2
 
 	.player/sp LDZ2
 	GTHk #00 EQU ?{
 		INCk .player/sp-tween STZ
-		draw-status
+		<draw-status>
 		}
 	LTHk #00 EQU ?{
 		DUP #01 SUB .player/sp-tween STZ
-		draw-status
+		<draw-status>
 		}
 	POP2
 
@@ -157,7 +157,7 @@ BRK
 	( | handle )
 	.Controller/button DEI
 	[ #01 ] NEQk NIP ?{
-		.table/selection LDZ #01 select POP BRK
+		.table/selection LDZ #01 <select> POP BRK
 		}
 	[ #02 ] NEQk NIP ?{
 		run POP BRK
@@ -168,13 +168,13 @@ BRK
 		}
 	#04 SFT
 	[ #04 ] NEQk NIP ?{
-		.table/selection LDZ #01 SUB #00 select POP BRK
+		.table/selection LDZ #01 SUB #00 <select> POP BRK
 		}
 	[ #08 ] NEQk NIP ?{
-		.table/selection LDZ INC #00 select POP BRK
+		.table/selection LDZ INC #00 <select> POP BRK
 		}
 	POP
-	#40 draw-cursor
+	#40 <draw-cursor>
 
 BRK
 
@@ -207,10 +207,10 @@ BRK
 		#0101 NEQ2 ?{
 			.Mouse/x DEI2 .frame/x LDZ2 SUB2 #0038 DIV2 NIP
 			.Mouse/state DEI #01 EQU
-				select
+				<select>
 			( | release ) [ LIT2 00 -Mouse/state ] DEO
 			}
-	[ LIT2 00 -Mouse/state ] DEI NEQ #42 ADD draw-cursor
+	[ LIT2 00 -Mouse/state ] DEI NEQ #42 ADD <draw-cursor>
 	( | release-record ) #0000 .Mouse/state DEO .cursor/last STZ
 
 BRK
@@ -247,10 +247,10 @@ BRK
 	;on-mouse-menu .Mouse/vector DEO2
 	;on-frame-menu .Screen/vector DEO2
 	<clear-screen>
-	draw-menu
+	<draw-menu>
 	#40
 
-!draw-cursor
+!<draw-cursor>
 
 (
 @|core )
@@ -279,18 +279,18 @@ BRK
 	shuffle-deck
 
 	<clear-screen>
-	;dialogs/modes .mode LDZ #00 SWP DUP2 ADD2 ADD2 LDA2 draw-dialog
+	;dialogs/modes .mode LDZ #00 SWP DUP2 ADD2 ADD2 LDA2 <draw-dialog>
 
 !enter-room
 
-@set-mode ( mode -- )
+@<set-mode> ( mode -- )
 
 	DUP .mode LDZ NEQ ?&changed
 		POP JMP2r
 		&changed
 	.mode STZ
 
-!draw-menu/options
+!<draw-menu>/options
 
 @enter-room ( -- )
 
@@ -300,7 +300,7 @@ BRK
 		INC GTHk ?&loop
 	POP2
 
-!redraw
+!<redraw>
 
 @pull-card ( -- card )
 
@@ -354,14 +354,14 @@ JMP2r
 
 JMP2r
 
-@return-card ( card -- )
+@<return-card> ( card -- )
 
 	.deck/length LDZ .deck/cards ADD STZ
 	.deck/length LDZ INC .deck/length STZ
 
 JMP2r
 
-@pick-card ( id -- )
+@<pick-card> ( id -- )
 
 	DUP #36 LTH ?&not-flipped
 		POP JMP2r
@@ -372,21 +372,21 @@ JMP2r
 		.score LDZ GTHk ?{ SWP } POP .score STZ
 	#00 OVR ;card-types ADD2 LDA
 	( | route card type )
-	DUP #00 EQU ?pick-potion
-	DUP #01 EQU ?pick-shield
-	DUP ?pick-enemy
+	DUP #00 EQU ?<pick-potion>
+	DUP #01 EQU ?<pick-shield>
+	DUP ?<pick-enemy>
 
 JMP2r
 
-@pick-potion ( card type -- )
+@<pick-potion> ( card type -- )
 
 	POP
 	.player/sick LDZ #01 NEQ ?{
-		;dialogs/sickness draw-dialog
+		;dialogs/sickness <draw-dialog>
 		POP JMP2r
 		}
 	.player/hp LDZ #15 NEQ ?{
-		;dialogs/waste draw-dialog
+		;dialogs/waste <draw-dialog>
 		POP JMP2r
 		}
 	( get ) #00 SWP ;card-values ADD2 LDA .player/hp LDZ ADD
@@ -394,9 +394,9 @@ JMP2r
 	( set sick ) [ LIT2 01 -player/sick ] STZ
 	;dialogs/potion
 
-!draw-dialog
+!<draw-dialog>
 
-@pick-shield ( card type -- )
+@<pick-shield> ( card type -- )
 
 	POP
 	( get ) #00 SWP ;card-values ADD2 LDA
@@ -405,9 +405,9 @@ JMP2r
 	( set sick ) [ LIT2 00 -player/sick ] STZ
 	;dialogs/shield
 
-!draw-dialog
+!<draw-dialog>
 
-@pick-enemy ( card type -- )
+@<pick-enemy> ( card type -- )
 
 	POP
 	( set sick ) [ LIT2 00 -player/sick ] STZ
@@ -417,7 +417,7 @@ JMP2r
 	&unshielded
 		( damages ) take-damages
 		( test death ) .player/hp LDZ #00 EQU ?&death
-		;dialogs/unshielded !draw-dialog
+		;dialogs/unshielded !<draw-dialog>
 
 	&shielding ( value -- )
 		( test breaking ) INCk .player/dp LDZ GTH ?&breaking
@@ -425,7 +425,7 @@ JMP2r
 		( durability ) DUP .player/dp STZ
 		( damages ) .player/sp LDZ SUB take-damages
 		( test death ) .player/hp LDZ #00 EQU ?&death
-		;dialogs/damages !draw-dialog
+		;dialogs/damages !<draw-dialog>
 
 	&breaking ( value -- )
 		( break shield )
@@ -433,14 +433,14 @@ JMP2r
 		[ LIT2 00 -player/dp ] STZ
 		( damages ) take-damages
 		( test death ) .player/hp LDZ #00 EQU ?&death
-		;dialogs/breaking !draw-dialog
+		;dialogs/breaking !<draw-dialog>
 
 	&blocking ( value -- )
 		( durability ) .player/dp STZ
-		;dialogs/blocking !draw-dialog
+		;dialogs/blocking !<draw-dialog>
 
 	&death ( -- )
-		;dialogs/death !draw-dialog
+		;dialogs/death !<draw-dialog>
 
 @take-damages ( mod -- )
 
@@ -458,7 +458,7 @@ JMP2r
 
 JMP2r
 
-@select ( id state -- )
+@<select> ( id state -- )
 
 	.player/hp LDZ ?&alive
 		POP2 JMP2r
@@ -472,21 +472,21 @@ JMP2r
 		POP2 JMP2r
 		&changed
 	&state
-	clear-selection
+	<clear-selection>
 
 	OVR #00 EQU ?{
-		DUP .table ADD LDZ pick-card
-		DUP flip-card
-		draw-status
+		DUP .table ADD LDZ <pick-card>
+		DUP <flip-card>
+		<draw-status>
 		}
 
 	#03 AND .table/selection STZ
-	#01 draw-selection
+	#01 <draw-selection>
 	POP
 
 JMP2r
 
-@flip-card ( table -- )
+@<flip-card> ( table -- )
 
 	( | already flipped )
 	DUP .table ADD LDZ #36 NEQ ?&continue
@@ -494,7 +494,7 @@ JMP2r
 		&continue
 
 	#36 SWP .table ADD STZ
-	draw-table
+	<draw-table>
 
 	( | start room timer )
 	.player/hp LDZ #00 EQU ?&no-timer
@@ -577,13 +577,13 @@ JMP2r
 		&incomplete
 	( | cannot run )
 	can-run ?&continue
-		;dialogs/cannot_run !draw-dialog
+		;dialogs/cannot_run !<draw-dialog>
 		&continue
 	( | return cards )
 	#0400
 	&count
 		DUP .table ADD LDZ #36 EQU ?&skip
-		DUP .table ADD LDZ return-card
+		DUP .table ADD LDZ <return-card>
 		&skip
 		INC GTHk ?&count
 	POP2
@@ -591,20 +591,20 @@ JMP2r
 	enter-room
 	;dialogs/run
 
-!draw-dialog
+!<draw-dialog>
 
 (
 @|drawing )
 
-@redraw ( -- )
+@<redraw> ( -- )
 
-	draw-status
-	clear-selection
-	#01 draw-selection
+	<draw-status>
+	<clear-selection>
+	#01 <draw-selection>
 
-!draw-table
+!<draw-table>
 
-@draw-menu ( -- )
+@<draw-menu> ( -- )
 
 	( | draw castle )
 	#0320 #0000
@@ -620,7 +620,7 @@ JMP2r
 	.frame/x LDZ2 #0068 ADD2
 	.frame/y LDZ2 #0008 SUB2
 	.score LDZ #02
-		draw-value
+		<draw-value>
 
 	&options
 
@@ -628,21 +628,21 @@ JMP2r
 		( | easy )
 		OVR2 #0028 ADD2
 		OVR2 #0078 ADD2
-			#0010 ADD2 ;easy-txt #02 [ .mode LDZ #00 EQU ADD ] draw-label
+			#0010 ADD2 ;easy-txt #02 [ .mode LDZ #00 EQU ADD ] <draw-label>
 		.Screen/x DEI2 #002c SUB2 .Screen/x DEO2
 		;cursor-hor-icn .Screen/addr DEO2
 		#01 [ .mode LDZ #00 EQU MUL ] .Screen/sprite DEO
 		( | normal )
 		OVR2 #0058 ADD2
 		OVR2 #0078 ADD2
-			#0010 ADD2 ;normal-txt #02 [ .mode LDZ #01 EQU ADD ] draw-label
+			#0010 ADD2 ;normal-txt #02 [ .mode LDZ #01 EQU ADD ] <draw-label>
 		.Screen/x DEI2 #003c SUB2 .Screen/x DEO2
 		;cursor-hor-icn .Screen/addr DEO2
 		#01 [ .mode LDZ #01 EQU MUL ] .Screen/sprite DEO
 		( | hard )
 		OVR2 #0098 ADD2
 		OVR2 #0078 ADD2
-			#0010 ADD2 ;hard-txt #02 [ .mode LDZ #02 EQU ADD ] draw-label
+			#0010 ADD2 ;hard-txt #02 [ .mode LDZ #02 EQU ADD ] <draw-label>
 		.Screen/x DEI2 #002c SUB2 .Screen/x DEO2
 		;cursor-hor-icn .Screen/addr DEO2
 		#01 [ .mode LDZ #02 EQU MUL ] .Screen/sprite DEO
@@ -650,7 +650,7 @@ JMP2r
 
 JMP2r
 
-@draw-dialog ( dialog* -- )
+@<draw-dialog> ( dialog* -- )
 
 	STH2
 	.frame/x LDZ2 .Screen/x DEO2
@@ -668,20 +668,20 @@ JMP2r
 
 JMP2r
 
-@draw-table ( -- )
+@<draw-table> ( -- )
 
 	#0400
 	&loop
 		STHk
 		STHkr #00 SWP #0038 MUL2 .frame/x LDZ2 ADD2
 		#0030 .frame/y LDZ2 ADD2
-		STHr .table ADD LDZ draw-card
+		STHr .table ADD LDZ <draw-card>
 		INC GTHk ?&loop
 	POP2
 
 JMP2r
 
-@draw-card ( x* y* id -- )
+@<draw-card> ( x* y* id -- )
 
 	STH
 	.Screen/y DEO2
@@ -706,7 +706,7 @@ JMP2r
 
 JMP2r
 
-@clear-selection ( -- )
+@<clear-selection> ( -- )
 
 	( | clear label )
 	.frame/x LDZ2 .Screen/x DEO2
@@ -733,7 +733,7 @@ JMP2r
 
 JMP2r
 
-@draw-selection ( color -- )
+@<draw-selection> ( color -- )
 
 	STH
 	.frame/x LDZ2
@@ -741,7 +741,7 @@ JMP2r
 		.table .table/selection LDZ ADD LDZ
 		#00 SWP DUP2 ADD2 ;card-names ADD2 LDA2
 		STHkr DUP ADD
-		draw-label
+		<draw-label>
 
 	.frame/x LDZ2 #0014 ADD2 [ .table/selection LDZ #00 SWP #0038 MUL2 ADD2 ] .Screen/x DEO2
 	.frame/y LDZ2 #007c ADD2 .Screen/y DEO2
@@ -750,14 +750,14 @@ JMP2r
 
 JMP2r
 
-@draw-status ( -- )
+@<draw-status> ( -- )
 
 	( | HP )
 	.frame/x LDZ2
 	.frame/y LDZ2
-		OVR2 OVR2 #0010 ADD2 ;hp-txt #02 draw-label
-		OVR2 #0020 ADD2 OVR2 #0010 ADD2 .player/hp-tween LDZ #01 draw-value
-		.player/hp-tween LDZ [ #00 SWP ;hp-ratios ADD2 LDA ] #05 draw-ui-progress
+		OVR2 OVR2 #0010 ADD2 ;hp-txt #02 <draw-label>
+		OVR2 #0020 ADD2 OVR2 #0010 ADD2 .player/hp-tween LDZ #01 <draw-value>
+		.player/hp-tween LDZ [ #00 SWP ;hp-ratios ADD2 LDA ] #05 <draw-ui-progress>
 	( | sick )
 	.frame/x LDZ2 #0010 ADD2 .Screen/x DEO2
 	.frame/y LDZ2 #0010 ADD2 .Screen/y DEO2
@@ -767,9 +767,9 @@ JMP2r
 	( | SP )
 	.frame/x LDZ2 #0038 ADD2
 	.frame/y LDZ2
-		OVR2 OVR2 #0010 ADD2 ;sp-txt #02 draw-label
-		OVR2 #0020 ADD2 OVR2 #0010 ADD2 .player/sp-tween LDZ #03 draw-value
-		.player/sp-tween LDZ [ #00 SWP ;sp-ratios ADD2 LDA ] #0f draw-ui-progress
+		OVR2 OVR2 #0010 ADD2 ;sp-txt #02 <draw-label>
+		OVR2 #0020 ADD2 OVR2 #0010 ADD2 .player/sp-tween LDZ #03 <draw-value>
+		.player/sp-tween LDZ [ #00 SWP ;sp-ratios ADD2 LDA ] #0f <draw-ui-progress>
 	( durability )
 	.frame/x LDZ2 #0048 ADD2 .Screen/x DEO2
 	.frame/y LDZ2 #0010 ADD2 .Screen/y DEO2
@@ -779,9 +779,9 @@ JMP2r
 	( | XP )
 	.frame/x LDZ2 #0070 ADD2
 	.frame/y LDZ2
-		OVR2 OVR2 #0010 ADD2 ;xp-txt #02 draw-label
-		OVR2 #0020 ADD2 OVR2 #0010 ADD2 .player/xp LDZ #02 draw-value
-		.player/xp LDZ [ #00 SWP ;xp-ratios ADD2 LDA ] #0a draw-ui-progress
+		OVR2 OVR2 #0010 ADD2 ;xp-txt #02 <draw-label>
+		OVR2 #0020 ADD2 OVR2 #0010 ADD2 .player/xp LDZ #02 <draw-value>
+		.player/xp LDZ [ #00 SWP ;xp-ratios ADD2 LDA ] #0a <draw-ui-progress>
 
 	( | run )
 	can-run STH
@@ -794,9 +794,9 @@ JMP2r
 	.frame/y LDZ2 #0010 ADD2
 	;run-txt STHr #03 MUL
 
-!draw-label
+!<draw-label>
 
-@draw-ui-progress ( x* y* value color -- )
+@<draw-ui-progress> ( x* y* value color -- )
 
 	( load ) STH STH .Screen/y DEO2 .Screen/x DEO2
 	( | background )
@@ -822,7 +822,7 @@ JMP2r
 
 JMP2r
 
-@draw-cursor ( color -- )
+@<draw-cursor> ( color -- )
 
 	STH
 	( | clear last cursor )
@@ -841,7 +841,7 @@ JMP2r
 
 JMP2r
 
-@draw-label ( x* y* text* color -- )
+@<draw-label> ( x* y* text* color -- )
 
 	,&color STR
 	SWP2 .Screen/y DEO2
@@ -856,6 +856,28 @@ JMP2r
 	( auto none ) [ LIT2 00 -Screen/auto ] DEO
 
 JMP2r
+
+@<draw-value> ( x* y* value color -- )
+
+	STH STH
+	.Screen/y DEO2
+	.Screen/x DEO2
+
+	STHkr #0a DIV #00 SWP #30 SFT2 ;numbers-icns ADD2 .Screen/addr DEO2
+	OVRr [ LITr -Screen/sprite ] DEOr
+	.Screen/x DEI2 #0008 ADD2 .Screen/x DEO2
+	STHr #0a ( mod ) DIVk MUL SUB #00 SWP #30 SFT2 ;numbers-icns ADD2 .Screen/addr DEO2
+	[ LITr -Screen/sprite ] DEOr
+
+JMP2r
+
+@<clear-screen> ( -- )
+	#0000  .Screen/x DEO2 #0000 .Screen/y DEO2
+	[ LIT2 80 -Screen/pixel ] DEO
+JMP2r
+
+(
+@|utils )
 
 @get-char ( char -- addr* )
 
@@ -873,25 +895,6 @@ JMP2r
 		}
 	POP ;star-icn
 
-JMP2r
-
-@draw-value ( x* y* value color -- )
-
-	STH STH
-	.Screen/y DEO2
-	.Screen/x DEO2
-
-	STHkr #0a DIV #00 SWP #30 SFT2 ;numbers-icns ADD2 .Screen/addr DEO2
-	OVRr [ LITr -Screen/sprite ] DEOr
-	.Screen/x DEI2 #0008 ADD2 .Screen/x DEO2
-	STHr #0a ( mod ) DIVk MUL SUB #00 SWP #30 SFT2 ;numbers-icns ADD2 .Screen/addr DEO2
-	[ LITr -Screen/sprite ] DEOr
-
-JMP2r
-
-@<clear-screen> ( -- )
-	#0000  .Screen/x DEO2 #0000 .Screen/y DEO2
-	[ LIT2 80 -Screen/pixel ] DEO
 JMP2r
 
 ( 
