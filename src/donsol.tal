@@ -46,18 +46,17 @@
 
 @on-button-menu ( -> )
 	.Controller/button DEI
-	( ) DUP #01 NEQ ?{ go-game POP BRK }
-	( ) DUP #40 NEQ ?{
-		( clamp ) .mode LDZ #00 EQU ?{
+	( A ) DUP #01 NEQ ?{ go-game }
+	( B ) DUP #02 NEQ ?{ go-game }
+	( L ) DUP #40 NEQ ?{
+		[ LIT2 00 -mode ] LDZ EQU ?{
 			.mode LDZ #01 SUB .mode STZ
-			<draw-menu>/options
-			POP BRK } }
-	( ) DUP #80 NEQ ?{
-		( clamp ) .mode LDZ #01 GTH ?{
+			<draw-menu>/options } }
+	( R ) #80 NEQ ?{
+		[ LIT2 02 -mode ] LDZ EQU ?{
 			.mode LDZ INC .mode STZ
-			<draw-menu>/options
-			POP BRK } }
-	POP #40 <draw-cursor>
+			<draw-menu>/options } }
+	#40 <draw-cursor>
 	BRK
 
 @on-mouse-menu ( -> )
@@ -110,20 +109,17 @@
 	POP2 JMP2r
 
 @on-button-game ( -> )
-	( | timer locked )
-	[ LIT2 00 -table/timer ] LDZ EQU ?{ BRK }
-	.Controller/button DEI [ #01 ] NEQk NIP ?{
-		.table/selection LDZ #01 <select>
-		POP BRK }
-	[ #02 ] NEQk NIP ?{ run POP BRK }
-	[ #08 ] NEQk NIP ?{ load-theme go-menu POP BRK }
-	#04 SFT [ #04 ] NEQk NIP ?{
-		.table/selection LDZ #01 SUB #00 <select>
-		POP BRK }
-	[ #08 ] NEQk NIP ?{
-		.table/selection LDZ INC #00 <select>
-		POP BRK }
-	POP #40 <draw-cursor>
+	[ LIT2 00 -table/timer ] LDZ EQU ?{
+		( timer locked ) BRK }
+	.Controller/button DEI
+	( A ) DUP #01 NEQ ?{ .table/selection LDZ #01 <select> }
+	( B ) DUP #02 NEQ ?{ run }
+	( S ) DUP #08 NEQ ?{ go-menu }
+	( L ) DUP #40 NEQ ?{
+		.table/selection LDZ #01 SUB #00 <select> }
+	( R ) #80 NEQ ?{
+		.table/selection LDZ INC #00 <select> }
+	#40 <draw-cursor>
 	BRK
 
 @on-mouse-game ( -> )
@@ -148,7 +144,7 @@
 	.cursor/last STZ
 	BRK
 
-@game/init ( -- )
+@after-drool ( -- )
 	( | theme )
 	#0f7f .System/r DEO2
 	#057f .System/g DEO2

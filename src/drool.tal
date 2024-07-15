@@ -3,7 +3,7 @@
 @|vectors )
 
 @on-drool-control ( -> )
-	game/init BRK
+	after-drool BRK
 
 @on-drool-setup ( -> )
 	;rabbits #00c8 OVR ,&f LDR MUL2 ADD2 DUP2 #00c8 ADD2 SWP2
@@ -50,7 +50,7 @@
 			#05 OVR #00 <draw-rabbit>
 			INC GTHk ?&>draw-loop
 		POP2 }
-	?{ game/init }
+	?{ after-drool }
 	BRK
 
 (
