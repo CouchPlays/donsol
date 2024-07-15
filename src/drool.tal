@@ -56,8 +56,9 @@
 (
 @|drool )
 
-@drool-init ( -- )
-	prng-init ;on-drool-control .Controller/vector DEO2
+@<drool-init> ( -- )
+	<prng-init>
+	;on-drool-control .Controller/vector DEO2
 	[ LIT2 00 -Screen/auto ] DEO
 	( | setup synth )
 	#1014 .Audio0/adsr DEO2

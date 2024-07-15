@@ -33,7 +33,8 @@
 	#0120 .Screen/width DEO2
 	#00e0 .Screen/height DEO2
 	( | random )
-	drool-init BRK
+	<drool-init>
+	BRK
 
 @meta 00
 	( name ) "Donsol 0a
@@ -44,13 +45,14 @@
 	( mask ) 41 1705
 
 @on-button-menu ( -> )
-	.Controller/button DEI [ #01 ] NEQk NIP ?{ go-game POP BRK }
-	[ #40 ] NEQk NIP ?{
+	.Controller/button DEI
+	( ) DUP #01 NEQ ?{ go-game POP BRK }
+	( ) DUP #40 NEQ ?{
 		( clamp ) .mode LDZ #00 EQU ?{
 			.mode LDZ #01 SUB .mode STZ
 			<draw-menu>/options
 			POP BRK } }
-	[ #80 ] NEQk NIP ?{
+	( ) DUP #80 NEQ ?{
 		( clamp ) .mode LDZ #01 GTH ?{
 			.mode LDZ INC .mode STZ
 			<draw-menu>/options
@@ -76,31 +78,40 @@
 
 @on-frame-game ( -> )
 	( | table timer )
-	.table/timer LDZ #00 EQU ?{
-		.table/timer LDZ #01 SUB [ DUP ] .table/timer STZ
+	[ LIT2 00 -table/timer ] LDZ EQU ?{
+		.table/timer LDZ #01 SUB DUP .table/timer STZ
 		( | auto enter )
 		?{ enter-room }
 		.player/xp LDZ #36 LTH ?{ ;dialogs/victory <draw-dialog> } }
-	( | tween )
-	.player/hp LDZ2 GTHk #00 EQU ?{ INCk .player/hp-tween STZ
-		<draw-status> }
-	LTHk #00 EQU ?{
-		DUP #01 SUB .player/hp-tween STZ
-		<draw-status> }
-	POP2 .player/sp LDZ2 GTHk #00 EQU ?{ INCk .player/sp-tween STZ
-		<draw-status> }
-	LTHk #00 EQU ?{
-		DUP #01 SUB .player/sp-tween STZ
-		<draw-status> }
-	POP2 BRK
+	( | tween hp )
+	[ LIT &f $1 ] INCk ,&f STR
+	#03 LTH ?{
+		[ LIT2 00 _&f ] STR
+		<animate-hp>
+		<animate-sp> }
+	BRK
+
+@<animate-hp> ( -- )
+	.player/hp LDZ2 EQUk ?{
+		GTHk ?{
+			#01 SUB .player/hp-tween STZ
+			POP !<draw-status> }
+		INC .player/hp-tween STZ
+		POP !<draw-status> }
+	POP2 JMP2r
+
+@<animate-sp> ( -- )
+	.player/sp LDZ2 EQUk ?{
+		GTHk ?{
+			#01 SUB .player/sp-tween STZ
+			POP !<draw-status> }
+		INC .player/sp-tween STZ
+		POP !<draw-status> }
+	POP2 JMP2r
 
 @on-button-game ( -> )
 	( | timer locked )
-	.table/timer LDZ #00 EQU ?&enabled
-	BRK
-
-	&enabled ( | handle )
-
+	[ LIT2 00 -table/timer ] LDZ EQU ?{ BRK }
 	.Controller/button DEI [ #01 ] NEQk NIP ?{
 		.table/selection LDZ #01 <select>
 		POP BRK }
@@ -117,10 +128,7 @@
 
 @on-mouse-game ( -> )
 	( | timer locked )
-	.table/timer LDZ #00 EQU ?&enabled
-	BRK
-
-	&enabled ( run button on right-click or victory )
+	[ LIT2 00 -table/timer ] LDZ EQU ?{ BRK }
 	.Mouse/state DEI #02 LTH ?{ run }
 	( | run button clicked )
 	.Mouse/state DEI #00 EQU ?&no-run-button
