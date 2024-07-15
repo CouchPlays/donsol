@@ -562,22 +562,23 @@
 	.Screen/y DEO2
 	.Screen/x DEO2
 	( | background )
-	( auto x addr ) [ LIT2 05 -Screen/auto ] DEO
-	( set addr ) ;progress-bg-icns .Screen/addr DEO2
-	#0600
-	&bg ( draw )
-	[ LIT2 02 -Screen/sprite ] DEO
-	INC GTHk ?&bg
-	POP2
-	( auto none ) [ LIT2 00 -Screen/auto ] DEO
-	( foreground ) ( rewind ) .Screen/x DEI2 #0030 SUB2 .Screen/x DEO2
-	( set addr ) ;progress-fg-icn .Screen/addr DEO2
-	STHr #00
-	&fg ( draw )
-	DUPr [ LITr -Screen/sprite ] DEOr
-	( incr ) .Screen/x DEI2 INC2 .Screen/x DEO2
-	INC GTHk ?&fg
-	POP2 POPr JMP2r
+	[ LIT2 05 -Screen/auto ] DEO
+	;progress-bg-icns .Screen/addr DEO2
+	[ LIT2r 02 -Screen/sprite ] #0006 SUB
+	&>bg ( draw )
+		DEOkr
+		INC DUP ?&>bg
+	POP POP2r
+	( | foreground )
+	[ LIT2 00 -Screen/auto ] DEO
+	( rewind ) .Screen/x DEI2 #0030 SUB2 .Screen/x DEO2
+	;progress-fg-icn .Screen/addr DEO2
+	STHr #00  [ LITr -Screen/sprite ]
+	&>fg ( draw )
+		DEOkr
+		( incr ) .Screen/x DEI2 INC2 .Screen/x DEO2
+		INC GTHk ?&>fg
+	POP2 POP2r JMP2r
 
 @<draw-cursor> ( color -- )
 	STH
