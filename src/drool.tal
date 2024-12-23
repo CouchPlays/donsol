@@ -132,13 +132,6 @@
 @get-occupied ( x y -- value )
 	#00 SWP #0014 MUL2 ROT #00 SWP ADD2 ;occupied ADD2 LDA JMP2r
 
-@<play-rabbit> ( pitch -- )
-	prng
-	( ) DUP2 #7fff AND2 .Audio0/addr DEO2
-	( ) DUP #00ff AND2 .Audio0/length DEO2
-	MUL #3f AND #0c ADD .Audio0/pitch DEO
-	JMP2r
-
 (
 @|drawing )
 
@@ -149,7 +142,6 @@
 	#17 DIVk STHk MUL SUB
 	( color n stage-timeline / frame ) DUP #07 GTH ?&static
 	( rabbit is in-between two frames ) #08 OVR SUB ,&from-weight STR
-	OVR <play-rabbit>
 	,&to-weight STR
 	( color n / frame ) #00 SWP DUP2 ADD2 ;rabbits ADD2 #00c8 #00 STHr MUL2 ADD2
 	( color from-addr* ) LDA2k STH2
