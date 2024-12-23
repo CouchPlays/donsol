@@ -36,7 +36,7 @@
 	( name ) "Donsol 0a
 	( details ) "A 20 "Card 20 "Game 0a
 	( author ) "By 20 "Hundred 20 "Rabbits 0a
-	( date ) "13 20 "Jul 20 "2024 00 02
+	( date ) "23 20 "Dec 20 "2024 00 02
 	( icon ) 83 =appicon
 	( mask ) 41 1705
 
@@ -44,6 +44,7 @@
 	.Controller/button DEI
 	( A ) DUP #01 NEQ ?{ go-game }
 	( B ) DUP #02 NEQ ?{ go-game }
+	( U ) DUP #10 NEQ ?{ go-game }
 	( L ) DUP #40 NEQ ?{
 		[ LIT2 00 -mode ] LDZ EQU ?{
 			.mode LDZ #01 SUB .mode STZ
@@ -123,15 +124,15 @@
 	[ LIT2 00 -table/timer ] LDZ EQU ?{ BRK }
 	.Mouse/state DEI #02 LTH ?{ run }
 	( | run button clicked )
-	.Mouse/state DEI #00 EQU ?&no-run-button
+	[ LIT2 00 -Mouse/state ] DEI EQU ?&no-run-button
 	( | click anywhere on the victory screen to continue )
-	.player/xp LDZ #36 EQU ?&do-run
+	[ LIT2 36 -player/xp ] LDZ EQU ?&do-run
 	( | or on the run button in the interface )
 	.Mouse/y DEI2 .frame/y LDZ2 SUB2 #03 SFT2 #0002 NEQ2 ?&no-run-button
 	.Mouse/x DEI2 .frame/x LDZ2 SUB2 #03 SFT2 #0015 SUB2 #0005 GTH2 ?&no-run-button &do-run run
 	&no-run-button ( hover card )
 	.Mouse/y DEI2 .frame/y LDZ2 #0030 ADD2 SUB2 #0048 LTH2 .Mouse/x DEI2 .frame/x LDZ2 SUB2 #00e0 LTH2 #0101 NEQ2 ?{
-		.Mouse/x DEI2 .frame/x LDZ2 SUB2 #0038 DIV2 NIP .Mouse/state DEI #01 EQU <select>
+		.Mouse/x DEI2 .frame/x LDZ2 SUB2 #0038 DIV2 NIP [ LIT2 01 -Mouse/state ] DEI EQU <select>
 		( | release )
 		[ LIT2 00 -Mouse/state ] DEO }
 	[ LIT2 00 -Mouse/state ] DEI NEQ #42 ADD <draw-cursor>
@@ -189,7 +190,7 @@
 	<init-deck>
 	<shuffle-deck>
 	<clear-screen>
-	;dialogs/modes .mode LDZ #00 SWP DUP2 ADD2 ADD2 LDA2 <draw-dialog> !enter-room
+	;dialogs/modes #00 .mode LDZ DUP2 ADD2 ADD2 LDA2 <draw-dialog> !enter-room
 
 @<set-mode> ( mode -- )
 	DUP .mode LDZ NEQ ?{ POP JMP2r }
@@ -250,7 +251,7 @@
 	POP2 JMP2r
 
 @<return-card> ( card -- )
-	.deck/length LDZ .deck/cards ADD STZ
+	.deck/cards .deck/length LDZ ADD STZ
 	.deck/length LDZ INC .deck/length STZ
 	JMP2r
 
@@ -267,9 +268,9 @@
 	JMP2r
 
 @<pick-potion> ( card type -- )
-	POP .player/sick LDZ #01 NEQ ?{ ;dialogs/sickness <draw-dialog>
+	POP [ LIT2 01 -player/sick ] LDZ NEQ ?{ ;dialogs/sickness <draw-dialog>
 		POP JMP2r }
-	.player/hp LDZ #15 NEQ ?{ ;dialogs/waste <draw-dialog>
+	[ LIT2 15 -player/hp ] LDZ NEQ ?{ ;dialogs/waste <draw-dialog>
 		POP JMP2r }
 	( get ) #00 SWP ;card-values ADD2 LDA .player/hp LDZ ADD
 	( set ) #15 LTHk ?{ SWP }
@@ -291,7 +292,7 @@
 	( get ) #00 SWP ;card-values ADD2 LDA .player/sp LDZ ?&shielding
 	&unshielded ( damages )
 	take-damages
-	( test death ) .player/hp LDZ #00 EQU ?&death
+	( test death ) #00 .player/hp LDZ EQU ?&death
 	;dialogs/unshielded !<draw-dialog>
 
 	&shielding ( value -- )
@@ -299,14 +300,14 @@
 	( test blocking ) DUP .player/sp LDZ LTH ?&blocking
 	( durability ) DUP .player/dp STZ
 	( damages ) .player/sp LDZ SUB take-damages
-	( test death ) .player/hp LDZ #00 EQU ?&death
+	( test death ) #00 .player/hp LDZ EQU ?&death
 	;dialogs/damages !<draw-dialog>
 
 	&breaking ( value -- )
 	( break shield ) [ LIT2 00 -player/sp ] STZ
 	[ LIT2 00 -player/dp ] STZ
 	( damages ) take-damages
-	( test death ) .player/hp LDZ #00 EQU ?&death
+	( test death ) #00 .player/hp LDZ EQU ?&death
 	;dialogs/breaking !<draw-dialog>
 
 	&blocking ( value -- )
@@ -348,7 +349,7 @@
 	#36 SWP .table ADD STZ
 	<draw-table>
 	( | start room timer )
-	.player/hp LDZ #00 EQU ?{
+	#00 .player/hp LDZ EQU ?{
 		count-table #04 NEQ ?{
 			[ LIT2 30 -table/timer ] STZ
 			[ LIT2 00 -player/ran ] STZ } }
@@ -569,7 +570,7 @@
 	[ LIT2 00 -Screen/auto ] DEO
 	( rewind ) .Screen/x DEI2 #0030 SUB2 .Screen/x DEO2
 	;progress-fg-icn .Screen/addr DEO2
-	STHr #00  [ LITr -Screen/sprite ]
+	STHr #00 [ LITr -Screen/sprite ]
 	&>fg ( draw )
 		DEOkr
 		( incr ) .Screen/x DEI2 INC2 .Screen/x DEO2
