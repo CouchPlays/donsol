@@ -112,6 +112,8 @@
 	( A ) DUP #01 NEQ ?{ .table/selection LDZ #01 <select> }
 	( B ) DUP #02 NEQ ?{ run }
 	( S ) DUP #08 NEQ ?{ go-menu }
+	( U ) DUP #10 NEQ ?{ .table/selection LDZ #01 <select> }
+	( D ) DUP #20 NEQ ?{ run }
 	( L ) DUP #40 NEQ ?{
 		.table/selection LDZ #01 SUB #00 <select> }
 	( R ) #80 NEQ ?{
@@ -190,7 +192,7 @@
 	<init-deck>
 	<shuffle-deck>
 	<clear-screen>
-	;dialogs/modes #00 .mode LDZ DUP2 ADD2 ADD2 LDA2 <draw-dialog> !enter-room
+	;dialogs/modes [ LIT2 00 -mode ] LDZ DUP2 ADD2 ADD2 LDA2 <draw-dialog> !enter-room
 
 @<set-mode> ( mode -- )
 	DUP .mode LDZ NEQ ?{ POP JMP2r }
@@ -292,7 +294,7 @@
 	( get ) #00 SWP ;card-values ADD2 LDA .player/sp LDZ ?&shielding
 	&unshielded ( damages )
 	take-damages
-	( test death ) #00 .player/hp LDZ EQU ?&death
+	( test death ) [ LIT2 00 -player/hp ] LDZ EQU ?&death
 	;dialogs/unshielded !<draw-dialog>
 
 	&shielding ( value -- )
@@ -300,14 +302,14 @@
 	( test blocking ) DUP .player/sp LDZ LTH ?&blocking
 	( durability ) DUP .player/dp STZ
 	( damages ) .player/sp LDZ SUB take-damages
-	( test death ) #00 .player/hp LDZ EQU ?&death
+	( test death ) [ LIT2 00 -player/hp ] LDZ EQU ?&death
 	;dialogs/damages !<draw-dialog>
 
 	&breaking ( value -- )
 	( break shield ) [ LIT2 00 -player/sp ] STZ
 	[ LIT2 00 -player/dp ] STZ
 	( damages ) take-damages
-	( test death ) #00 .player/hp LDZ EQU ?&death
+	( test death ) [ LIT2 00 -player/hp ] LDZ EQU ?&death
 	;dialogs/breaking !<draw-dialog>
 
 	&blocking ( value -- )
@@ -349,7 +351,7 @@
 	#36 SWP .table ADD STZ
 	<draw-table>
 	( | start room timer )
-	#00 .player/hp LDZ EQU ?{
+	[ LIT2 00 -player/hp ] LDZ EQU ?{
 		count-table #04 NEQ ?{
 			[ LIT2 30 -table/timer ] STZ
 			[ LIT2 00 -player/ran ] STZ } }
