@@ -61,8 +61,6 @@
 	;on-drool-control .Controller/vector DEO2
 	[ LIT2 00 -Screen/auto ] DEO
 	( | setup synth )
-	#1014 .Audio0/adsr DEO2
-	[ LIT2 cc -Audio0/volume ] DEO
 	[ LIT2r =rabbits ]
 	( | )
 	#0f05
