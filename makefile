@@ -19,17 +19,17 @@ install: ${ROM}
 	@ cp ${ROM} ${DIR}
 uninstall:
 	@ rm -f ${DIR}/${ID}.rom
-push: ${ROM}
-	@ ~/bin/butler push ${ROM} hundredrabbits/${ID}:uxn
-	@ ~/bin/butler push bin/bundle.zip hundredrabbits/${ID}:uxn5
+push: ${ROM} bin/bundle.zip
+	@ ~/bin/butler push ${ROM} hundredrabbits/${ID}:uxn-fami
+	@ ~/bin/butler push bin/bundle.zip hundredrabbits/${ID}:uxn5-fami
 bin/bundle.zip: ${ROM} bin/format-js.rom
 	@ mkdir -p bin/html
 	@ cp -r ../uxn5/* bin/html/
 	@ cp ${ROM} boot_rom
 	@ uxncli bin/format-js.rom boot_rom > bin/html/src/boot.js
-	@ echo " const default_zoom = 2" >> bin/html/src/boot.js
+	@ echo "const default_zoom = 2; const boot_ulz = 0; const keyctrl = 1;" >> bin/html/src/boot.js
 	@ rm boot_rom
-	@ zip bin/bundle bin/html/* bin/html/src/* bin/html/src/devices/*
+	@ cd bin/ && zip bundle html/* html/src/* html/src/devices/* html/media/* html/media/services/*
 
 .PHONY: all clean lint run install uninstall push
 
